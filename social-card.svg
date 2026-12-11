@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title">
+  <title id="title">GrowthBrief · Plan growth from a supplied brief</title>
+  <rect width="1200" height="630" fill="#E9F1E5"/>
+  <g transform="translate(72 65) scale(3)"><rect width="16" height="16" rx="3" fill="#175C48"/><path fill="#FFFAE9" d="M4 4h8v2H4zm0 3h6v2H4zm0 3h4v2H4z"/></g>
+  <text x="138" y="97" font-family="system-ui,sans-serif" font-size="28" font-weight="700" fill="#142D24">GrowthBrief</text>
+  <path d="M72 145h1056m-1056 389h1056" stroke="#687E71" stroke-width="2"/>
+  <g font-family="Georgia,serif" font-weight="700" font-size="70" fill="#142D24">
+    <text x="72" y="299">Plan growth from</text>
+    <text x="72" y="384">a supplied brief</text>
+  </g>
+  <text x="74" y="584" font-family="system-ui,sans-serif" font-size="23" fill="#41584C">0.1.0 · Apache-2.0</text>
+  <g transform="translate(838 202) scale(16)"><rect width="16" height="16" rx="3" fill="#175C48"/><path fill="#FFFAE9" d="M4 4h8v2H4zm0 3h6v2H4zm0 3h4v2H4z"/></g>
+</svg>
