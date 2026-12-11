@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "synthetic": true,
+  "offer": "Fable Fold Stationery sells printable workshop planners.",
+  "icp": "Volunteer workshop organizers",
+  "price": null,
+  "main_channel": "Sample shop site",
+  "proof": [
+    {
+      "id": "blank-agenda",
+      "excerpt": "Includes a blank agenda template.",
+      "source": "Fictional Fable Fold workshop planner product specification"
+    }
+  ],
+  "pages": [
+    {
+      "id": "workshop-planner",
+      "title": "Printable Workshop Planner",
+      "h1": "Printable Workshop Planner"
+    }
+  ],
+  "competitors": [
+    {
+      "id": "paper-grove",
+      "name": "Paper Grove Workshop Supplies",
+      "excerpt": "Printable checklists for community workshops.",
+      "source": "Fictional Paper Grove sample catalog"
+    }
+  ],
+  "candidate_claims": [
+    {
+      "id": "includes-blank-agenda",
+      "text": "Includes a blank agenda template.",
+      "proof_id": "blank-agenda"
+    },
+    {
+      "id": "prep-time",
+      "text": "cuts preparation time in half"
+    }
+  ]
+}

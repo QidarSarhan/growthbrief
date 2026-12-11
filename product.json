@@ -1,0 +1,22 @@
+{
+  "name": "growthbrief",
+  "version": "0.1.0",
+  "license": "Apache-2.0",
+  "display_name": "GrowthBrief",
+  "short_description": "Plan growth from a supplied brief",
+  "default_prompt": "Use $growthbrief to create my 30-day growth plan from the supplied brief.",
+  "allow_implicit_invocation": false,
+  "facts": {
+    "scripts": {"value": 1, "label": "standard-library skill script", "source": "skills/growthbrief/scripts/growthbrief.py"},
+    "dependencies": {"value": 0, "label": "third-party runtime dependencies", "source": "skills/growthbrief/scripts/growthbrief.py"}
+  },
+  "pipeline": [
+    {"title": "Validate the brief", "detail": "Read a manually transcribed workspace JSON file."},
+    {"title": "Build reports", "detail": "Rank actions and produce supplied-data checks, a draft, a ledger, and a scorecard."},
+    {"title": "Review", "detail": "Confirm constraints and review supplied evidence and draft text before publication."}
+  ],
+  "limits": [
+    "Supplied page fields and competitor excerpts define the review scope.",
+    "UNPROVEN: runtime matrix, host invocation, timing, name availability, ranking usefulness, filesystem race handling, and marketing outcomes."
+  ]
+}

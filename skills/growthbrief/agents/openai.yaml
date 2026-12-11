@@ -1,0 +1,6 @@
+interface:
+  display_name: "GrowthBrief"
+  short_description: "Plan growth from a supplied brief"
+  default_prompt: "Use $growthbrief to create my 30-day growth plan from the supplied brief."
+policy:
+  allow_implicit_invocation: false
