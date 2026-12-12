@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en" dir="ltr" class="growthbrief">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GrowthBrief · Offline walkthrough</title>
+<style>:root{color-scheme:light dark;--paper:#FFF3D8;--ink:#292218;--primary:#763619;--accent:#634457;--success:#346138;--warning:#80500C;--danger:#9A2E2A;--display:Georgia, Cambria, serif;--body:'Segoe UI', system-ui, sans-serif;--data:Consolas, ui-monospace, monospace;--arabic:Tahoma, Arial, sans-serif;--weight:700;--tracking:-.035em;--numerals:lining-nums tabular-nums;--sheet:0px;--control:2px;--feature:4px;--shadow:4px 4px 0 var(--ink);--signature:1550ms;--response:140ms;--ease:cubic-bezier(.18,.75,.25,1);--control-ease:ease-out;--line:var(--accent)}
+@media(prefers-color-scheme:dark){:root{--paper:#251C14;--ink:#FFF0D4;--primary:#FFBE89;--accent:#E8A9D0;--success:#AFE3A6;--warning:#FFD08C;--danger:#FFACA5}}
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.55 var(--body);overflow-wrap:anywhere}
+.wrap{width:min(100% - 2rem,70rem);margin-inline:auto}
+a{color:var(--primary);text-underline-offset:.2em}
+nav,.actions,.mast{display:flex;align-items:center;flex-wrap:wrap;gap:.65rem 1.2rem}
+nav a{display:inline-flex;align-items:center;min-block-size:44px}
+.mast{justify-content:space-between;padding-block:.8rem;border-block-end:2px solid var(--line)}
+.brand{display:flex;align-items:center;gap:.35rem}
+.brand img{display:block;max-inline-size:100%;object-fit:contain}
+.brand .wordmark{inline-size:clamp(9rem,24vw,14rem);block-size:auto;background:#fff0d9}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.skip{position:absolute;inset-inline-start:1rem;inset-block-start:.5rem;z-index:1;padding:.65rem;background:var(--paper);transform:translateY(-150%)}
+.skip:focus{transform:none}
+h1,h2,h3,h4{font-family:var(--display);line-height:1.12;letter-spacing:var(--tracking);font-weight:var(--weight)}
+:lang(ar){--display:var(--arabic);--body:var(--arabic);--tracking:normal}
+h1{font-size:clamp(2rem,5.6vw,4.6rem);margin:0 0 .4em}
+h2{font-size:clamp(1.55rem,3.2vw,2.65rem);margin-block:0 .65em}
+h3,h4{margin-block:.9em .35em}
+p{margin-block:.4em .85em}
+main>section,.content>section{margin-block:clamp(1.5rem,5vw,3.6rem);padding-block-start:1.15rem;border-block-start:2px solid var(--line)}
+main>.hero{border:0;padding-block:0}
+.lead{max-inline-size:63ch;font-size:clamp(1rem,2vw,1.2rem)}
+.eyebrow{color:var(--accent);font-weight:700}
+figure{margin:0}
+.hero-scene svg{inline-size:100%;block-size:auto;display:block}
+.hero-scene figcaption{margin-block:.5rem}
+button,.button,input:not([type=checkbox]),select{min-block-size:44px;max-inline-size:100%;border:2px solid var(--primary);border-radius:var(--control);background:var(--paper);color:var(--ink);font:inherit;padding:.45rem .75rem}
+button,.button{cursor:pointer;font-weight:700}
+.button{display:inline-flex;align-items:center;text-decoration:none}
+.primary,button[aria-pressed=true]{background:var(--primary);color:var(--paper)}
+button:hover:not(:disabled),.button:hover{box-shadow:inset 0 -3px currentColor}
+button:disabled{cursor:default;border-color:var(--line)}
+summary{cursor:pointer;min-block-size:44px;padding-block:.55rem;font-weight:700}
+code,pre,.number,[data-value]{font-family:var(--data);font-variant-numeric:var(--numerals)}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:.8rem;border:1px solid var(--line);margin-block:.7rem;text-align:start}
+dl{margin:0}dd{margin:0 0 .65rem}dt{font-weight:700}
+.demo,.work-controls{min-inline-size:0}
+.record,.plan-grid{margin-block:1rem;padding:1rem;border:2px solid var(--line);border-radius:var(--feature);min-block-size:7rem}
+.finding,.marked{color:var(--danger);font-weight:700}
+.marked{outline:2px solid currentColor;outline-offset:-3px}
+[data-pass]{color:var(--success)}
+.checklist label{display:flex;align-items:center;gap:.65rem;min-block-size:44px}
+input[type=checkbox]{inline-size:1.25rem;block-size:1.25rem;accent-color:var(--primary);flex:none}
+.work-controls{margin-block:1rem}
+#practice label{display:block;margin-block:.55rem}
+#practice input{display:block;inline-size:min(100%,28rem)}
+#worksheet-status,#plan-status,.feedback{min-block-size:1.5em}
+#blue-ocean{--blue-ocean-text:var(--ink);--blue-ocean-border:var(--line);color:var(--ink)}
+.bo-grid,.v5-grid,.plan-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:1rem}
+.bo-card,.v5-grid article{border:1px solid var(--line);border-inline-start:4px solid var(--primary);border-radius:var(--feature);padding:.85rem}
+.bo-card h4{margin-block-start:0}
+.bo-grid ul{padding-inline-start:1.2rem;margin-block-end:0}
+.bo-chart,#blue-ocean figure>svg{display:block;max-inline-size:100%;inline-size:min(100%,44rem);height:auto;margin-inline:auto;color:var(--ink)}
+.bo-gridline,.bo-grid-line{stroke:var(--line)}
+.bo-series{fill:none;stroke:var(--ink);stroke-width:2}
+.bo-s0{stroke:var(--primary);stroke-width:3}.bo-s1{stroke-dasharray:8 4}.bo-s2{stroke-dasharray:2 4}.bo-s3{stroke-dasharray:10 4 2 4}
+.bo-key svg{display:inline-block;inline-size:2rem;block-size:.7rem;vertical-align:middle;overflow:visible}
+.bo-key-sample{display:inline-block;inline-size:2rem;border-block-start:3px solid var(--primary);vertical-align:middle;margin-inline-end:.4rem}
+.bo-dash{border-block-start-style:dashed}.bo-dot{border-block-start-style:dotted}
+.bo-table{overflow:auto}
+table{border-collapse:collapse;inline-size:100%;margin-block:.65rem}
+caption{text-align:start;font-weight:700;padding-block:.25rem}
+th,td{text-align:start;padding:.45rem;border:1px solid var(--line)}
+.bo-table th,.bo-table td{overflow-wrap:normal}
+.bo-table th:first-child{min-inline-size:9rem}
+.blank{min-inline-size:4rem}
+footer{margin-block:3rem 1rem;padding-block:1rem;border-block-start:1px solid var(--line);font-size:.875rem}
+.game{max-inline-size:50rem;padding-block-start:2rem}
+.game fieldset{margin-block:.65rem;border:1px solid var(--line);min-inline-size:0}
+.game fieldset label{display:flex;align-items:center;min-block-size:44px;gap:.5rem}
+.game-brief{padding:1rem;border:2px solid var(--primary);box-shadow:var(--shadow)}
+.game-meta{border-block:2px solid var(--line);padding-block:.5rem;margin-block:1rem}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}[data-replay]{display:none!important}}
+
+
+.bo-axis{stroke:var(--line)}.bo-label{fill:currentColor;font-family:var(--data);font-size:15px}.bo-series.bo-primary{stroke:var(--primary);stroke-width:3.5}.bo-series.bo-dash{stroke:var(--accent);stroke-dasharray:9 6}.bo-series.bo-dot{stroke-dasharray:1 6;stroke-linecap:round}.archiveproof .bo-key{display:flex;flex-wrap:wrap;gap:.45rem 1.25rem;list-style:none;padding-inline-start:0}.archiveproof .bo-factors{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.35rem 1.75rem;padding-inline-start:1.75rem}.brand img:first-child{background:var(--logo-paper);padding:.15rem}.brand .wordmark{background:var(--logo-paper)}.archiveproof{--logo-paper:#fff0d9}.growthbrief{--logo-paper:#fff3d8}[id=fixture-result]{unicode-bidi:plaintext}
+
+.growthbrief .hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:1.2rem 2rem}
+.growthbrief .hero-copy{grid-row:span 2}
+.growthbrief .hero-copy h1{max-inline-size:13ch}
+.growthbrief .hero-scene{border-block-start:2px solid var(--primary)}
+.growthbrief .hero-record,.growthbrief .game-brief{position:relative;padding:1rem 1.5rem 1rem 1rem;border:2px solid var(--ink);border-radius:var(--sheet);box-shadow:var(--shadow)}
+.growthbrief .hero-record::after,.growthbrief .game-brief::after{content:"";position:absolute;inset-block-start:-2px;inset-inline-end:-2px;inline-size:1.25rem;block-size:1.25rem;background:linear-gradient(45deg,var(--accent) 50%,var(--paper) 51%)}
+[dir=rtl].growthbrief .hero-record::after,[dir=rtl].growthbrief .game-brief::after{transform:scaleX(-1)}
+.growthbrief .hero-record dt{color:var(--accent)}
+.growthbrief .first-move{font:700 1.25rem/1.25 var(--display)}
+.growthbrief .plan-grid{box-shadow:var(--shadow);border-block-end:4px solid var(--primary)}
+.growthbrief .playing .tab{animation:raise calc(var(--signature) * .29) var(--ease) both}
+.growthbrief .playing .first{animation-delay:calc(var(--signature) * .168)}
+.growthbrief .playing .second{animation-delay:calc(var(--signature) * .252)}
+.growthbrief .playing .third{animation-delay:calc(var(--signature) * .335)}
+.growthbrief .playing .finish{animation:appear calc(var(--signature) * .374) var(--ease) calc(var(--signature) * .626) both}
+@keyframes raise{from{transform:translateY(22px);opacity:0}to{transform:none;opacity:1}}
+@keyframes appear{from{opacity:0}to{opacity:1}}
+@media(max-width:46rem){.growthbrief .hero{grid-template-columns:minmax(0,1fr)}.growthbrief .hero-copy{grid-row:auto}.growthbrief .hero-record{grid-row:2}}
+
+
+.growthbrief .hero-record{grid-row:1;grid-column:2}.growthbrief .hero-scene{grid-row:2;grid-column:2}@media(max-width:46rem){.growthbrief .hero-record,.growthbrief .hero-scene{grid-row:auto;grid-column:auto}}
+</style>
+</head>
+<body id="top"><a class="skip" href="#main">Skip to content</a><main id="main" class="wrap" tabindex="-1"><h1>GrowthBrief</h1><section class="demo" id="demo" aria-labelledby="demo-title"><p class="eyebrow">Fictional browser example · illustrative plan and claim review</p><h2 id="demo-title">Turn a brief into a next step</h2><p>Meeting template for small-team leads, delivered by email. Compare the same brief with and without a supplied excerpt, then open the Claim Ledger.</p><div data-js hidden class="actions"><label>Supplied evidence <select id="scenario"><option value="0">Matching excerpt</option><option value="1">No excerpt</option></select></label><button type="button" id="show-plan">Show sample plan</button></div><div class="plan-grid" id="sample-plan"><article><h3>Next Step</h3><p class="first-move">Email five team leads with the meeting template.</p><p>Illustrative rank: impact 3 + confidence 3 − effort 1 = 5.</p></article><article><h3>Week Strip</h3><p>Week 1: review replies and record the count manually.</p></article><article><h3>Claim Ledger</h3><details id="ledger"><summary>Includes a weekly agenda. <bdi id="ledger-state">SOURCED</bdi></summary><p id="ledger-source">Source: supplied template excerpt, “Includes a weekly agenda.”</p></details><p id="plan-status" role="status"></p></article></div><h3>Measure Sheet</h3><table><caption>Manual scorecard</caption><tbody><tr><th scope="row">Replies after one week</th><td class="blank" aria-describedby="blank-reason"></td></tr></tbody></table><details><summary>What belongs in this blank?</summary><p id="blank-reason">Enter the observed reply count after week 1. The synthetic brief supplies no outcome, so the measurement stays blank.</p></details><p>The excerpt changes the ledger status. A person still reviews the supplied evidence and draft before publishing.</p><noscript><p>Without the excerpt, the same draft claim is UNPROVEN. The next step stays the same.</p></noscript></section><section id="worksheet" aria-labelledby="worksheet-title"><h2 id="worksheet-title">Weekly checklist</h2><div class="checklist"><label><input type="checkbox" data-check="0"> Week 1 · review the next step and draft</label><label><input type="checkbox" data-check="1"> Week 2 · check wording against supplied evidence</label><label><input type="checkbox" data-check="2"> Week 3 · record observed measurements</label><label><input type="checkbox" data-check="3"> Week 4 · review the scorecard and next move</label></div><table><caption>Blank manual scorecard</caption><tbody><tr><th scope="row">Replies observed</th><td class="blank"></td></tr></tbody></table><div data-js hidden class="work-controls"><h3>Practice sample</h3><p>Use fictional or approved non-sensitive details. Save stores the checked items in this browser. Preview the card before downloading.</p><form id="practice"><label>Approved offer<input data-field maxlength="180"></label><label>Customer<input data-field maxlength="180"></label><label>Price (optional)<input data-field maxlength="180"></label><label>Supplied proof<input data-field maxlength="180"></label><label>Channel<input data-field maxlength="180"></label><button type="submit">Preview card</button> <button type="reset">Clear details</button></form><pre id="card-preview" hidden></pre><button id="download-card" type="button" hidden>Download text card</button><div class="actions"><button id="save-checks" type="button">Save on this device</button><button id="delete-checks" type="button">Delete saved checklist</button></div><p id="worksheet-status" role="status"></p></div></section></main><script type="application/json" id="walkthrough-data">{"archive":false,"fixtures":[],"yes":"Yes","no":"No","labels":["Approved offer","Customer","Price (optional)","Supplied proof","Channel"],"checks":["Week 1 · review the next step and draft","Week 2 · check wording against supplied evidence","Week 3 · record observed measurements","Week 4 · review the scorecard and next move"],"product":"growthbrief","locale":"en","practice":"Practice sample","bitOn":"Others → Write is set. R004 identifies the disallowed mode bit.","bitOff":"Others → Write is clear. The baseline has no findings.","ledgerYes":"Source: supplied template excerpt, “Includes a weekly agenda.”","ledgerNo":"No matching excerpt was supplied. Review this claim before publication.","planStatus":"Sample plan shown. Claim Ledger status: ","modeSet":"Others can write.","modeClear":"Others cannot write.","saved":"Checklist saved.","deleted":"Saved checklist deleted.","restored":"Saved checklist restored.","unavailable":"Browser storage is unavailable. You can download the text card.","ready":"Card preview ready."}</script><script>
+(() => {
+  'use strict';
+  const byId = id => document.getElementById(id);
+  const data = JSON.parse(byId('walkthrough-data').textContent);
+  const setText = (id, value) => { byId(id).textContent = value; };
+  document.querySelectorAll('[data-js]').forEach(element => { element.hidden = false; });
+
+  if (data.archive) {
+    const buttons = [...document.querySelectorAll('[data-fixture]')];
+    const bits = [...document.querySelectorAll('[data-bit]')];
+    buttons.forEach((button, index) => button.addEventListener('click', () => {
+      const fixture = data.fixtures[index];
+      setText('mode', fixture.mode);
+      setText('fixture-result', fixture.finding);
+      byId('fixture-result').toggleAttribute('data-pass', index === 1);
+      buttons.forEach((item, i) => item.setAttribute('aria-pressed', String(i === index)));
+      [...fixture.mode.slice(-3)].forEach((digit, row) => {
+        [4, 2, 1].forEach((mask, col) => {
+          bits[row * 3 + col].textContent = Number(digit) & mask ? data.yes : data.no;
+        });
+      });
+      bits[7].classList.toggle('marked', index === 0);
+      setText('bit-explanation', index === 0 ? data.bitOn : data.bitOff);
+    }));
+  } else {
+    byId('show-plan').addEventListener('click', () => {
+      const sourced = byId('scenario').value === '0';
+      const status = sourced ? 'SOURCED' : 'UNPROVEN';
+      setText('ledger-state', status);
+      setText('ledger-source', sourced ? data.ledgerYes : data.ledgerNo);
+      byId('ledger').open = true;
+      setText('plan-status', data.planStatus + status);
+    });
+  }
+
+  const scene = document.querySelector('[data-scene]');
+  if (scene) {
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    const replay = scene.querySelector('[data-replay]');
+    let visible = false;
+    let played = false;
+    const settle = () => scene.classList.remove('playing');
+    const play = () => {
+      settle();
+      if (reduced.matches || document.hidden || !visible) return;
+      void scene.offsetWidth;
+      scene.classList.add('playing');
+      played = true;
+    };
+    replay.addEventListener('click', play);
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) settle();
+    });
+    reduced.addEventListener('change', settle);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([entry]) => {
+        visible = entry.isIntersecting;
+        if (!visible) settle();
+        if (visible && !played && scene.hasAttribute('data-autoplay')) play();
+      }).observe(scene);
+      replay.hidden = false;
+    }
+  }
+
+  const checks = [...document.querySelectorAll('[data-check]')];
+  const storageKey = data.product + ':checklist:' + data.locale;
+  const status = message => setText('worksheet-status', message);
+  try {
+    const saved = JSON.parse(localStorage.getItem(storageKey));
+    if (Array.isArray(saved)) {
+      checks.forEach((check, i) => { check.checked = saved[i] === true; });
+      status(data.restored);
+    }
+  } catch { status(data.unavailable); }
+  byId('save-checks').addEventListener('click', () => {
+    try {
+      localStorage.setItem(storageKey, JSON.stringify(checks.map(check => check.checked)));
+      status(data.saved);
+    } catch { status(data.unavailable); }
+  });
+  byId('delete-checks').addEventListener('click', () => {
+    try {
+      localStorage.removeItem(storageKey);
+      checks.forEach(check => { check.checked = false; });
+      status(data.deleted);
+    } catch { status(data.unavailable); }
+  });
+  const preview = byId('card-preview');
+  const download = byId('download-card');
+  const practice = byId('practice');
+  const clearPreview = () => {
+    preview.textContent = '';
+    preview.hidden = true;
+    download.hidden = true;
+  };
+  practice.addEventListener('input', clearPreview);
+  practice.addEventListener('reset', clearPreview);
+  checks.forEach(check => check.addEventListener('change', clearPreview));
+  practice.addEventListener('submit', event => {
+    event.preventDefault();
+    const values = [...practice.querySelectorAll('[data-field]')].map(input => input.value.trim());
+    const lines = [data.practice, ...data.labels.map((label, i) => values[i] ? label + ' — ' + values[i] : '').filter(Boolean)];
+    if (data.archive && values[1]) lines.push(Number(values[1].slice(-1)) & 2 ? data.modeSet : data.modeClear);
+    lines.push('', ...data.checks.map((label,i) => (checks[i].checked ? '[x] ' : '[ ] ') + label));
+    preview.textContent = lines.join('\n');
+    preview.hidden = false;
+    download.hidden = false;
+    status(data.ready);
+  });
+  download.addEventListener('click', () => {
+    const url = URL.createObjectURL(new Blob([preview.textContent], {type:'text/plain;charset=utf-8'}));
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = data.product + '-practice.txt';
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
+})();
+
+</script>
+</body></html>

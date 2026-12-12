@@ -1,1 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><rect width="16" height="16" rx="3" fill="#175C48"/><path fill="#FFFAE9" d="M4 4h8v2H4zm0 3h6v2H4zm0 3h4v2H4z"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" role="img" aria-labelledby="title">
+  <title id="title">GrowthBrief symbol</title>
+  <style>:root{--primary:#763619;--accent:#634457}@media(prefers-color-scheme:dark){:root{--primary:#FFBE89;--accent:#E8A9D0}}</style>
+  <path fill="var(--primary)" fill-rule="evenodd" d="M2 11h4V6h5v5h3V3h5v8h3V8h5v3h3v12l-6 6H2Zm5 10v3h15l3-3Z"/>
+</svg>

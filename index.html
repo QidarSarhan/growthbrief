@@ -1,409 +1,74 @@
 <!doctype html>
-<html lang="en" dir="ltr">
+<html lang="en" dir="ltr" class="growthbrief">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GrowthBrief · Plan growth from a supplied brief</title>
-<meta name="description" content="Plan growth from a supplied brief">
+<title>GrowthBrief · Put the next step on paper.</title>
+<meta name="description" content="Turn your supplied offer, audience and evidence into a ranked 30-day plan. See the next step and what still needs evidence before publishing.">
+<meta property="og:title" content="GrowthBrief · Put the next step on paper.">
+<meta property="og:description" content="Turn your supplied offer, audience and evidence into a ranked 30-day plan. See the next step and what still needs evidence before publishing.">
+
+<meta property="og:image:alt" content="GrowthBrief">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="v5.css">
 <link rel="canonical" href="https://qidarsarhan.github.io/growthbrief/">
+<meta property="og:url" content="https://qidarsarhan.github.io/growthbrief/">
 <link rel="alternate" hreflang="en" href="https://qidarsarhan.github.io/growthbrief/">
 <link rel="alternate" hreflang="ar" href="https://qidarsarhan.github.io/growthbrief/ar/">
 <link rel="alternate" hreflang="x-default" href="https://qidarsarhan.github.io/growthbrief/">
-<meta property="og:title" content="GrowthBrief · Plan growth from a supplied brief">
-<meta property="og:description" content="Plan growth from a supplied brief">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://qidarsarhan.github.io/growthbrief/">
-<meta property="og:image" content="https://qidarsarhan.github.io/growthbrief/og.png">
-<meta property="og:image:alt" content="GrowthBrief">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:locale" content="en_US">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
-<style>
-:root {
-  --ground:#E9F1E5; --paper:#FFFAE9; --ink:#142D24; --muted:#41584C;
-  --accent:#175C48; --line:#687E71;
-  color-scheme:light; font-family:system-ui,sans-serif;
-}
-* { box-sizing:border-box; }
-body { margin:0; background:var(--ground); color:var(--ink); line-height:1.65; }
-a { color:inherit; text-underline-offset:.23em; }
-:focus-visible { outline:3px solid var(--accent); outline-offset:4px; }
-.skip { position:absolute; inset-block-start:.5rem; inset-inline-start:1rem; z-index:1; padding:.5rem 1rem; background:var(--paper); }
-.skip:not(:focus) { clip-path:inset(50%); }
-.wrap { width:min(72rem, calc(100% - 2rem)); margin-inline:auto; }
-.mast, .mast nav, .actions, .footer-inner { display:flex; align-items:center; flex-wrap:wrap; gap:.75rem 1.25rem; }
-.mast, .footer-inner { justify-content:space-between; padding-block:1rem; }
-.mast { border-block-end:1px solid var(--line); }
-.mast img { display:block; max-width:100%; }
-.hero { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); align-items:center; gap:clamp(1.5rem,5vw,4.5rem); padding-block:clamp(2rem,7vw,6rem); }
-h1, h2 { margin:0; line-height:1.15; }
-h1 { font:700 clamp(2.65rem,6.65vw,6.25rem)/1.02 Georgia,serif; letter-spacing:-.045em; }
-:lang(ar) h1 { font-family:system-ui,sans-serif; font-size:clamp(2.4rem,5vw,4.6rem); letter-spacing:normal; line-height:1.22; }
-h2 { font-size:clamp(1.4rem,3vw,2rem); }
-.version { color:var(--accent); font-weight:700; }
-.lead { max-width:55ch; }
-.button { display:inline-block; padding:.55rem .9rem; font-weight:700; }
-.primary { background:var(--accent); color:var(--paper); text-decoration:none; }
-.demo { min-width:0; background:var(--paper); border:1px solid var(--line); border-block-start:6px solid var(--accent); padding:clamp(1rem,3vw,2rem); }
-.demo p { color:var(--muted); }
-pre { padding:.75rem; background:var(--ground); border-inline-start:3px solid var(--accent); white-space:pre-wrap; overflow-wrap:anywhere; text-align:start; }
-code { font-family:ui-monospace,Consolas,monospace; }
-.demo dl { margin-block-end:0; }
-.demo dt { color:var(--accent); font-weight:700; overflow-wrap:anywhere; }
-.demo dd { margin:0 0 .6rem; }
-.guide { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,2fr); gap:.8rem 2rem; padding-block:clamp(1.3rem,4vw,3rem); border-block-start:1px solid var(--line); }
-.guide p { margin:0 0 .7rem; }
-.guide li + li { margin-block-start:.45rem; }
-.native-footer { border-block-start:1px solid var(--line); color:var(--muted); }
-@media (max-width:52rem) { .hero { grid-template-columns:1fr; } }
-@media (max-width:36rem) { .guide { grid-template-columns:1fr; } }
-</style>
-<style data-community-style>
-:root {
-      --c1: #38bdf8; /* Primary brand accent (Sky 400 - contrast ~11:1 on #0b0f17) */
-      --c2: #34d399; /* Secondary brand accent (Emerald 400 - contrast ~11.2:1 on #0b0f17) */
-      --bg: #0b0f17; /* Required dark background */
-      --surface: #121824; /* Elevated card surface */
-      --surface-hover: #192233; /* Surface hover background */
-      --border: rgba(255, 255, 255, 0.08);
-      --border-hover: rgba(56, 189, 248, 0.35);
-      --text-primary: #f8fafc; /* Luminance 0.95 - contrast > 18:1 on #0b0f17 */
-      --text-secondary: #e2e8f0; /* Contrast > 14:1 on #0b0f17 */
-      --text-muted: #94a3b8; /* Contrast > 6.5:1 on #0b0f17 and > 5.5:1 on card */
-      --warning-bg: rgba(245, 158, 11, 0.12);
-      --warning-border: rgba(245, 158, 11, 0.3);
-      --warning-text: #fcd34d; /* Contrast > 13:1 on #0b0f17 and warning bg */
-      --focus-ring: #34d399;
-      --radius-lg: 1rem;
-      --radius-md: 0.625rem;
-      --radius-sm: 0.375rem;
-    }
+<meta property="og:image" content="https://qidarsarhan.github.io/growthbrief/social-card.svg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://qidarsarhan.github.io/growthbrief/social-card.svg">
+</head>
+<body id="top"><a class="skip" href="#main">Skip to content</a><header class="mast wrap"><a href="#top"><span class="brand"><img src="icon.svg" alt="" width="38" height="38"><img class="wordmark" src="wordmark.svg" alt="GrowthBrief"></span></a><nav><a href="#strategy">Strategy</a><a href="#play">Arcade</a><a lang="ar" hreflang="ar" href="ar/index.html">العربية</a></nav></header><main class="wrap" id="main" tabindex="-1"><section class="hero" aria-labelledby="headline"><div class="hero-copy"><h1 id="headline">Put the next step on paper.</h1><p class="lead">Turn your supplied offer, audience and evidence into a ranked 30-day plan. See the next step and what still needs evidence before publishing.</p><div class="actions"><a class="button primary" href="#demo">Try the synthetic walkthrough</a><a class="button" href="#use">Use the skill</a></div></div><aside class="hero-record"><p class="eyebrow">Fictional browser example · illustrative plan and claim review</p><dl><dt>Supplied offer</dt><dd>Meeting template · small-team leads · email</dd><dt>Next Step</dt><dd class="first-move">Email five team leads with the meeting template.</dd><dt>Claim Ledger</dt><dd>Includes a weekly agenda. <bdi>UNPROVEN</bdi></dd></dl></aside><figure class="hero-scene" data-scene data-autoplay><svg viewBox="0 0 576 312" aria-hidden="true" focusable="false">
+<path d="M28 103H550v141l-46 44H28Z" fill="none" stroke="var(--ink)" stroke-width="4"/><path d="M28 183h522M390 183v105M51 220h230m-230 34h165" fill="none" stroke="var(--primary)" stroke-width="3"/><g fill="var(--primary)"><path class="tab first" d="M51 101V53h104v48Z"/><path class="tab second" d="M175 101V32h81v69Z"/><path class="tab third" d="M276 101V68h81v33Z"/></g><g text-anchor="middle" font-family="var(--data)" font-size="21" font-weight="700" fill="var(--paper)"><text class="tab first" x="103" y="84">01</text><text class="tab second" x="215" y="76">02</text><text class="tab third" x="316" y="92">03</text></g><text x="51" y="151" fill="var(--ink)" font-family="var(--display)" font-size="34" font-weight="700">Next step</text><g class="finish" fill="var(--accent)"><path fill-rule="evenodd" d="M412 208h60v48h-60Zm13 13v22h34v-22Z"/><path d="M486 227h38v5h-38Z"/></g>
+</svg><figcaption>Ranked tabs put the evidence beside the next step.</figcaption><button type="button" data-replay hidden>Replay illustration</button></figure></section><aside class="record" aria-labelledby="chain-strip-title"><p id="chain-strip-title"><strong>Prepare approved excerpts for GrowthBrief</strong></p><p>Mask supported values in source text, then carry approved excerpts into your growth brief. <a href="#portfolio-chain">See the handoff</a></p></aside><section class="demo" id="demo" aria-labelledby="demo-title"><p class="eyebrow">Fictional browser example · illustrative plan and claim review</p><h2 id="demo-title">Turn a brief into a next step</h2><p>Meeting template for small-team leads, delivered by email. Compare the same brief with and without a supplied excerpt, then open the Claim Ledger.</p><div data-js hidden class="actions"><label>Supplied evidence <select id="scenario"><option value="0">Matching excerpt</option><option value="1">No excerpt</option></select></label><button type="button" id="show-plan">Show sample plan</button></div><div class="plan-grid" id="sample-plan"><article><h3>Next Step</h3><p class="first-move">Email five team leads with the meeting template.</p><p>Illustrative rank: impact 3 + confidence 3 − effort 1 = 5.</p></article><article><h3>Week Strip</h3><p>Week 1: review replies and record the count manually.</p></article><article><h3>Claim Ledger</h3><details id="ledger"><summary>Includes a weekly agenda. <bdi id="ledger-state">SOURCED</bdi></summary><p id="ledger-source">Source: supplied template excerpt, “Includes a weekly agenda.”</p></details><p id="plan-status" role="status"></p></article></div><h3>Measure Sheet</h3><div class="table-scroll" tabindex="0" role="region" aria-labelledby="table-caption-1"><table><caption id="table-caption-1">Manual scorecard</caption><tbody><tr><th scope="row">Replies after one week</th><td class="blank" aria-describedby="blank-reason"></td></tr></tbody></table></div><details><summary>What belongs in this blank?</summary><p id="blank-reason">Enter the observed reply count after week 1. The synthetic brief supplies no outcome, so the measurement stays blank.</p></details><p>The excerpt changes the ledger status. A person still reviews the supplied evidence and draft before publishing.</p><noscript><p>Without the excerpt, the same draft claim is UNPROVEN. The next step stays the same.</p></noscript></section><section id="worksheet" aria-labelledby="worksheet-title"><h2 id="worksheet-title">Weekly checklist</h2><div class="checklist"><label><input type="checkbox" data-check="0"> Week 1 · review the next step and draft</label><label><input type="checkbox" data-check="1"> Week 2 · check wording against supplied evidence</label><label><input type="checkbox" data-check="2"> Week 3 · record observed measurements</label><label><input type="checkbox" data-check="3"> Week 4 · review the scorecard and next move</label></div><div class="table-scroll" tabindex="0" role="region" aria-labelledby="table-caption-2"><table><caption id="table-caption-2">Blank manual scorecard</caption><tbody><tr><th scope="row">Replies observed</th><td class="blank"></td></tr></tbody></table></div><div data-js hidden class="work-controls"><h3>Practice sample</h3><p>Use fictional or approved non-sensitive details. Save stores the checked items in this browser. Preview the card before downloading.</p><form id="practice"><label>Approved offer<input data-field maxlength="180"></label><label>Customer<input data-field maxlength="180"></label><label>Price (optional)<input data-field maxlength="180"></label><label>Supplied proof<input data-field maxlength="180"></label><label>Channel<input data-field maxlength="180"></label><button type="submit">Preview card</button> <button type="reset">Clear details</button></form><pre tabindex="0" id="card-preview" hidden></pre><button id="download-card" type="button" hidden>Download text card</button><div class="actions"><button id="save-checks" type="button">Save on this device</button><button id="delete-checks" type="button">Delete saved checklist</button></div><p id="worksheet-status" role="status"></p></div></section><p><a href="walkthrough.html" download>Download the offline walkthrough</a></p><section id="strategy" class="v5-panel"><h2>Where it fits</h2><div class="v5-grid"><article><h3>Who it serves</h3><p>For founders and small growth teams turning an offer, audience, proof and channel into a working plan.</p></article><article><h3>The job to do</h3><p>A plan and an ad draft are hard to review when the reasoning and evidence sit in separate notes.</p></article><article><h3>When to use it</h3><p>Before committing the next month’s work or publishing copy, identify the next step and surface unsupported claims.</p></article><article><h3>Alternatives</h3><p>Marketing prompt packs provide reusable prompts. GrowthBrief starts with an approved brief and produces a ranked checklist, a Claim Ledger and a manual scorecard.</p></article></div></section><section id="blue-ocean" lang="en" dir="ltr" aria-labelledby="blue-ocean-title">
 
-    /* ------------------------------------------------------------
-       Community Section (Logical CSS Properties for LTR & RTL)
-       ------------------------------------------------------------ */
-    #community {
-      inline-size: 100%;
-      max-inline-size: 1100px;
-      margin-inline: auto;
-      padding-block: 2rem;
-    }
-
-    .community-header {
-      text-align: center;
-      margin-block-end: 2.75rem;
-      max-inline-size: 680px;
-      margin-inline: auto;
-    }
-
-    .community-kicker {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding-block: 0.25rem;
-      padding-inline: 0.75rem;
-      border-radius: 9999px;
-      background: rgba(56, 189, 248, 0.12);
-      color: var(--c1);
-      font-size: 0.8125rem;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      margin-block-end: 0.875rem;
-      border: 1px solid rgba(56, 189, 248, 0.25);
-    }
-
-    .community-title {
-      font-size: clamp(1.85rem, 3.5vw, 2.5rem);
-      font-weight: 700;
-      color: var(--text-primary);
-      line-height: 1.2;
-      margin-block-end: 0.75rem;
-      letter-spacing: -0.02em;
-    }
-
-    .community-subtitle {
-      font-size: 1.0625rem;
-      color: var(--text-muted);
-      line-height: 1.55;
-    }
-
-    /* Two cards side by side, stacked on narrow screens (< 768px) */
-    .community-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
-      gap: 1.75rem;
-      align-items: stretch;
-    }
-
-    .community-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 1.75rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-start;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
-      box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.4);
-    }
-
-    .community-card:hover {
-      border-color: var(--border-hover);
-      box-shadow: 0 8px 30px -4px rgba(0, 0, 0, 0.6);
-    }
-
-    .card-head {
-      margin-block-end: 1.5rem;
-    }
-
-    .card-title-row {
-      display: flex;
-      align-items: center;
-      gap: 0.875rem;
-      margin-block-end: 0.75rem;
-    }
-
-    .card-icon {
-      inline-size: 2.75rem;
-      block-size: 2.75rem;
-      border-radius: var(--radius-md);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .card-icon.contribute {
-      background: rgba(56, 189, 248, 0.12);
-      color: var(--c1);
-      border: 1px solid rgba(56, 189, 248, 0.25);
-    }
-
-    .card-icon.support {
-      background: rgba(52, 211, 153, 0.12);
-      color: var(--c2);
-      border: 1px solid rgba(52, 211, 153, 0.25);
-    }
-
-    .card-icon svg {
-      inline-size: 1.375rem;
-      block-size: 1.375rem;
-    }
-
-    .card-title {
-      font-size: 1.375rem;
-      font-weight: 700;
-      color: var(--text-primary);
-      letter-spacing: -0.01em;
-    }
-
-    .card-summary {
-      font-size: 0.9375rem;
-      color: var(--text-muted);
-      line-height: 1.5;
-    }
-
-    /* Links List */
-    .community-links {
-      list-style: none; padding: 0; margin: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 0.625rem;
-    }
-
-    /* Interactive Link Target: 44px minimum touch target size */
-    .community-link-btn {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      min-block-size: 44px;
-      min-inline-size: 44px;
-      padding-block: 0.625rem;
-      padding-inline: 0.875rem;
-      border-radius: var(--radius-md);
-      background: rgba(255, 255, 255, 0.025);
-      border: 1px solid rgba(255, 255, 255, 0.05);
-      color: var(--text-secondary);
-      text-decoration: none;
-      font-size: 0.9375rem;
-      font-weight: 500;
-      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
-    }
-
-    .community-link-btn:hover {
-      background: var(--surface-hover);
-      border-color: rgba(255, 255, 255, 0.15);
-      color: #ffffff;
-    }
-
-    /* Visible Focus Rings */
-    .community-link-btn:focus-visible {
-      outline: 2px solid var(--focus-ring);
-      outline-offset: 2px;
-      box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.25);
-    }
-
-    .link-inner-left {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      flex: 1;
-    }
-
-    .link-symbol {
-      inline-size: 1.25rem;
-      block-size: 1.25rem;
-      flex-shrink: 0;
-      color: var(--c1);
-    }
-
-    .community-card:nth-child(2) .link-symbol {
-      color: var(--c2);
-    }
-
-    .link-text {
-      color: inherit;
-    }
-
-    .link-badge {
-      font-size: 0.75rem;
-      color: var(--text-muted);
-      margin-inline-start: auto;
-      padding-inline: 0.5rem;
-      padding-block: 0.125rem;
-      border-radius: 9999px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-    }
-
-    .link-chevron {
-      inline-size: 1rem;
-      block-size: 1rem;
-      flex-shrink: 0;
-      opacity: 0.6;
-      transition: transform 0.15s ease, opacity 0.15s ease;
-    }
-
-    .community-link-btn:hover .link-chevron {
-      opacity: 1;
-      transform: translate(2px, -2px);
-    }
-
-    [dir="rtl"] .community-link-btn:hover .link-chevron {
-      transform: translate(-2px, -2px) scaleX(-1);
-    }
-
-    [dir="rtl"] .link-chevron {
-      transform: scaleX(-1);
-    }
-
-    /* Crypto Security Warning Box */
-    .crypto-notice {
-      margin-block-start: 1.25rem;
-      padding-block: 0.75rem;
-      padding-inline: 0.875rem;
-      border-radius: var(--radius-md);
-      background: var(--warning-bg);
-      border: 1px solid var(--warning-border);
-      display: flex;
-      align-items: flex-start;
-      gap: 0.625rem;
-      color: var(--warning-text);
-      font-size: 0.8125rem;
-      line-height: 1.45;
-    }
-
-    .crypto-notice svg {
-      inline-size: 1.125rem;
-      block-size: 1.125rem;
-      flex-shrink: 0;
-      margin-block-start: 0.125rem;
-    }
-
-    .crypto-notice strong {
-      font-weight: 700;
-    }
-
-    /* ------------------------------------------------------------
-       Hideable Links via data-empty Attribute
-       Documentation: Adding 'data-empty' or 'data-empty="true"'
-       to an <a> element or its containing <li> hides the link
-       when its placeholder value is unconfigured or empty.
-       ------------------------------------------------------------ */
-    [data-empty],
-    [data-empty="true"],
-    li:has(> [data-empty]),
-    li:has(> [data-empty="true"]) {
-      display: none !important;
-    }
-
-    /* ------------------------------------------------------------
-       Accessibility: prefers-reduced-motion
-       ------------------------------------------------------------ */
-    @media (prefers-reduced-motion: reduce) {
-      }
-</style>
-<style data-mk-mission-style>
-section.mk-mission{inline-size:min(72rem,calc(100% - 3rem));margin:4rem auto 0;padding:2.5rem 0 0;border-block-start:1px solid color-mix(in srgb,currentColor 18%,transparent)}
-.mk-mission .mk-m-tag{font-family:inherit;margin:0 0 1.2rem;font-size:clamp(1.5rem,3.2vw,2.4rem);line-height:1.2;font-weight:800}
-.mk-mission .mk-m-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:1.5rem 2.5rem}
-.mk-mission h2{font-family:inherit;font-weight:700;margin:0 0 .4rem;font-size:.8rem;letter-spacing:.09em;text-transform:uppercase;opacity:.65}
-.mk-mission:lang(ar) h2{letter-spacing:0;text-transform:none;font-size:.9rem}
-.mk-mission p{margin:0;line-height:1.6;opacity:.88}
-.mk-mission .mk-m-vals{margin-block-start:1.5rem;opacity:.7;font-size:.9rem}
-</style>
-<style data-mk>/* OmniMesh motion kit: scroll reveal, 3D tilt, hero intro, scene canvas. No dependencies. */
-.mk-progress{position:fixed;inset-block-start:0;inset-inline-start:0;inline-size:100%;block-size:3px;z-index:60;pointer-events:none;background:var(--mk-c1,#f5a524);transform-origin:0 50%;transform:scaleX(var(--mk-p,0))}
-html[dir=rtl] .mk-progress{transform-origin:100% 50%}
-.mk-scene{position:absolute;inset:0;inline-size:100%;block-size:100%;z-index:-1;pointer-events:none;display:block}
-.mk-scene-fallback{display:block;inline-size:100%;block-size:100%;background:radial-gradient(ellipse at 70% 50%,var(--mk-glow),transparent 55%)}
-.mk-hero{position:relative;isolation:isolate}
-.mk-rv{opacity:0;transform:translate3d(0,14px,0);transition:opacity .4s cubic-bezier(.16,1,.3,1),transform .45s cubic-bezier(.16,1,.3,1);transition-delay:var(--mk-d,0s);will-change:opacity,transform}
-.mk-rv.mk-in{opacity:1;transform:none}
-.mk-tilt.mk-in.mk-done{transition:transform .2s ease-out,box-shadow .25s ease-out,opacity .3s;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateZ(0)}
-.mk-tilt.mk-in.mk-done:hover{box-shadow:0 26px 50px -24px var(--mk-glow,rgba(0,0,0,.55))}
-@keyframes mk-rise{from{opacity:0;transform:translate3d(0,14px,0)}to{opacity:1;transform:none}}
-.mk-hi{animation:mk-rise .5s cubic-bezier(.16,1,.3,1) both;animation-delay:var(--mk-d,0s)}
-.mk-shine{position:relative;overflow:hidden}
-.mk-shine::after{content:"";position:absolute;inset-block:0;inline-size:40%;inset-inline-start:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);transition:inset-inline-start .7s ease;pointer-events:none}
-.mk-shine:hover::after{inset-inline-start:120%}
-@media (prefers-reduced-motion:reduce){.mk-rv,.mk-hi{opacity:1!important;transform:none!important;animation:none!important;transition:none!important;filter:none!important}.mk-tilt{transform:none!important;transition:none!important}.mk-progress{display:none}.mk-shine::after{display:none}}
-</style>
-<!--mkf--><link rel="stylesheet" href="mkf/features.css"><script>try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!location.hash)document.documentElement.classList.add('mkf-tw')}catch(e){}</script><!--/mkf--></head>
-<body id="top" data-repo-owner="QidarSarhan">
-<a class="skip" href="#main">Skip to content</a>
-<header class="mast wrap">
-  <a href="#top"><img src="logo.svg" width="220" height="48" alt="GrowthBrief"></a>
-  <nav><a href="#limits">Scope</a><a href="ar/index.html" lang="ar" hreflang="ar">العربية</a></nav>
-</header>
-<main id="main" tabindex="-1" class="wrap">
-  <section class="hero">
-    <div>
-      <p class="version">0.1.0 · Apache-2.0</p>
-      <h1>Plan growth from a supplied brief</h1>
-      <p class="lead">GrowthBrief turns a manually transcribed growth brief into a GrowthBrief report, a ranked 30-day plan, a supplied-page SEO check, a supplied-excerpt competitor brief, an ad draft, a Claim Ledger, and a manual scorecard.</p>
-      <div class="actions"><a class="button primary" href="#demo">See the synthetic example</a><a class="button" href="#use">Use the skill</a></div>
-    </div>
-    <section id="demo" class="demo" aria-labelledby="demo-title">
-      <h2 id="demo-title">Synthetic demo</h2>
-      <p>Expected results. First-run timing and executed demo parity are <strong>UNPROVEN</strong>.</p>
-      <pre dir="ltr" lang="en"><code>python3 -I skills/growthbrief/scripts/growthbrief.py demo -o sample-demo</code></pre>
-      <dl>
-        <dt><code>30-day-plan.md</code></dt><dd>First move and weekly checklist</dd>
-        <dt><code>claim-ledger.md</code></dt><dd>Provenance and <bdi>UNPROVEN</bdi> claims</dd>
-        <dt><code>scorecard.csv</code></dt><dd>Leaves unknown measurements blank</dd>
-      </dl>
-    </section>
-  </section>
-  <div class="content">
-    <section id="use" class="guide">
+<h2 id="blue-ocean-title"><span class="bo-accent">Evidence Gates for AI-assisted work</span></h2>
+  <p>GrowthBrief puts the next step and the evidence for your ad draft on the same desk. It turns an approved brief into a ranked 30-day plan and records matching excerpts or UNPROVEN claims in the Claim Ledger for human review.</p>
+<h3>Four Actions</h3>
+<div class="bo-grid">
+  <div class="bo-card"><h4>Eliminate</h4><ul><li>Leave legacy actions and attachments out of the brief.</li><li>Skip live URL fetching by supplying page fields and competitor excerpts.</li></ul></div>
+  <div class="bo-card"><h4>Reduce</h4><ul><li>Narrow planning to a ranked 30-day plan with a next step.</li><li>Keep follow-up to a weekly checklist and a manual scorecard.</li></ul></div>
+  <div class="bo-card"><h4>Raise</h4><ul><li>Keep sources and unsupported claims visible in the Claim Ledger.</li><li>Leave unknown measurements blank on the scorecard.</li></ul></div>
+  <div class="bo-card"><h4>Create</h4><ul><li>Generate a human-review ad draft from the supplied brief.</li><li>Produce a page-field SEO check and a competitor brief from supplied material.</li></ul></div>
+</div>
+<h3>Strategy Canvas</h3>
+<figure>
+  <figcaption>Scores are the team’s judgment (UNPROVEN) about workflow emphasis. 1 = low, 2 = medium, 3 = high. Gaps mean the sources do not support a rating.</figcaption>
+  <svg class="bo-chart" viewBox="0 0 650 205" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <g fill="currentColor" text-anchor="middle" font-size="17"><line class="bo-gridline" x1="35" y1="156" x2="615" y2="156"/><text x="19" y="161">1</text><line class="bo-gridline" x1="35" y1="96" x2="615" y2="96"/><text x="19" y="101">2</text><line class="bo-gridline" x1="35" y1="36" x2="615" y2="36"/><text x="19" y="41">3</text><text x="50" y="191">1</text><text x="160" y="191">2</text><text x="270" y="191">3</text><text x="380" y="191">4</text><text x="490" y="191">5</text><text x="600" y="191">6</text><line class="bo-series bo-s0" x1="43" y1="96" x2="153" y2="156"/><circle cx="43" cy="96" r="4" fill="currentColor"/><line class="bo-series bo-s0" x1="153" y1="156" x2="263" y2="36"/><circle cx="153" cy="156" r="4" fill="currentColor"/><line class="bo-series bo-s0" x1="263" y1="36" x2="373" y2="36"/><circle cx="263" cy="36" r="4" fill="currentColor"/><line class="bo-series bo-s0" x1="373" y1="36" x2="483" y2="36"/><circle cx="373" cy="36" r="4" fill="currentColor"/><line class="bo-series bo-s0" x1="483" y1="36" x2="593" y2="96"/><circle cx="483" cy="36" r="4" fill="currentColor"/><circle cx="593" cy="96" r="4" fill="currentColor"/><line class="bo-series bo-s1" x1="50" y1="36" x2="160" y2="96"/><rect x="45" y="31" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2"/><rect x="155" y="91" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M167 29l6 7-6 7-6-7Z" fill="none" stroke="currentColor" stroke-width="2"/></g>
+  </svg>
+  <div class="bo-table" tabindex="0" role="region" aria-labelledby="blue-ocean-scores">
+    <table>
+      <caption id="blue-ocean-scores">Canvas scores by factor</caption>
+      <thead><tr><th scope="col">Competing factor</th><th scope="col"><svg class="bo-key" viewBox="0 0 32 12" aria-hidden="true" focusable="false"><line class="bo-series bo-s0" x1="0" y1="6" x2="32" y2="6"/><circle cx="16" cy="6" r="4" fill="currentColor"/></svg><bdi>GrowthBrief</bdi></th><th scope="col"><svg class="bo-key" viewBox="0 0 32 12" aria-hidden="true" focusable="false"><line class="bo-series bo-s1" x1="0" y1="6" x2="32" y2="6"/><rect x="11" y="1" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2"/></svg><bdi>Jasper</bdi></th><th scope="col"><svg class="bo-key" viewBox="0 0 32 12" aria-hidden="true" focusable="false"><line class="bo-series bo-s2" x1="0" y1="6" x2="32" y2="6"/><path d="M16 -1l6 7-6 7-6-7Z" fill="none" stroke="currentColor" stroke-width="2"/></svg><bdi>Surfer</bdi></th></tr></thead>
+      <tbody>
+        <tr><th scope="row">1. Campaign copy</th><td>2</td><td>3</td><td>UNPROVEN</td></tr>
+        <tr><th scope="row">2. SEO analysis and tracking</th><td>1</td><td>2</td><td>3</td></tr>
+        <tr><th scope="row">3. File-based workflow</th><td>3</td><td>UNPROVEN</td><td>UNPROVEN</td></tr>
+        <tr><th scope="row">4. Ranked 30-day planning</th><td>3</td><td>UNPROVEN</td><td>UNPROVEN</td></tr>
+        <tr><th scope="row">5. Claim provenance</th><td>3</td><td>UNPROVEN</td><td>UNPROVEN</td></tr>
+        <tr><th scope="row">6. Weekly manual measurement</th><td>2</td><td>UNPROVEN</td><td>UNPROVEN</td></tr>
+      </tbody>
+    </table>
+  </div>
+</figure>
+<h3>Three strategy tests</h3>
+<dl>
+  <dt>Focus</dt><dd>A ranked plan, a next step and a draft for review.</dd>
+  <dt>Divergence</dt><dd>The plan and draft come with a ledger that flags unsupported claims.</dd>
+  <dt>Compelling tagline</dt><dd>Plan your next move. See what backs it up.</dd>
+</dl>
+<h3 id="portfolio-chain">From source notes to the Claim Ledger</h3>
+  <p>Run MaskKeep locally before an agent reads the source notes. A person reviews the resulting <code>masked.txt</code>, removes any remaining sensitive details and transcribes approved facts and excerpts into the GrowthBrief JSON brief. That JSON brief is the input to GrowthBrief. The reviewer receives the ranked plan, ad draft and Claim Ledger. MaskKeep can miss names, addresses and other unsupported content.</p>
+  <p class="bo-note"><strong>Who is not served</strong> Teams that need live SEO tracking, automated campaign publishing or independent fact-checking of ad claims need a separate workflow.</p>
+</section>
+<section id="use" class="guide">
       <h2>Use the skill</h2>
       <div>
-        <p>Invoke the skill explicitly. Transcribe only approved facts from a legacy workflow. Remove credentials and sensitive records before sharing anything with an agent.</p>
-        <pre dir="ltr" lang="en"><code>Use $growthbrief to create my 30-day growth plan from the supplied brief.</code></pre>
+        <p>Invoke the skill explicitly. Transcribe approved facts from a legacy workflow. Remove credentials and sensitive records before sharing anything with an agent.</p>
+        <pre tabindex="0" dir="ltr" lang="en"><code>Use $growthbrief to create my 30-day growth plan from the supplied brief.</code></pre>
         <ol>
           <li><strong>Validate the brief.</strong> Read a manually transcribed workspace JSON file.</li>
           <li><strong>Build reports.</strong> Rank actions and produce supplied-data checks, a draft, a ledger, and a scorecard.</li>
@@ -412,7 +77,7 @@ html[dir=rtl] .mk-progress{transform-origin:100% 50%}
         <p>The portable skill supports <code>validate</code> and <code>plan</code>. The checkout provides the fixture for <code>demo</code>.</p>
       </div>
     </section>
-    <section id="limits" class="guide">
+<section id="limits" class="guide">
       <h2>Scope and evidence</h2>
       <div>
         <p>Supplied page fields and competitor excerpts define the review scope.</p>
@@ -422,367 +87,5 @@ html[dir=rtl] .mk-progress{transform-origin:100% 50%}
         
       </div>
     </section>
-<section id="community" aria-labelledby="community-heading">
-    <div class="community-header">
-      <span class="community-kicker">Get Involved</span>
-      <h2 id="community-heading" class="community-title">Join Our Community</h2>
-      <p class="community-subtitle">Whether you are submitting pull requests, or helping others debug, your participation powers this project.</p>
-    </div>
-
-    <div class="community-grid">
-      <!-- Card 1: Contribute -->
-      <article class="community-card" aria-labelledby="contribute-title">
-        <div class="card-head">
-          <div class="card-title-row">
-            <div class="card-icon contribute" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="18" cy="18" r="3"></circle>
-                <circle cx="6" cy="6" r="3"></circle>
-                <path d="M13 6h3a2 2 0 0 1 2 2v7"></path>
-                <line x1="6" y1="9" x2="6" y2="21"></line>
-              </svg>
-            </div>
-            <h3 id="contribute-title" class="card-title">Contribute</h3>
-          </div>
-          <p class="card-summary">Help shape the codebase, report defects, join technical architectural discussions, or claim your first open issue.</p>
-        </div>
-
-        <ul class="community-links">
-</ul>
-      </article>
-
-      <!-- Card 2: Support -->
-      </div>
-  <style>.community-grid{grid-template-columns:minmax(0,42rem);justify-content:center}</style></section>
-</div>
-</main>
-<section class="mk-mission" data-mk-mission aria-label="Mission">
-<p class="mk-m-tag">Plan growth from a supplied brief</p>
-<div class="mk-m-grid"><div><h2>Mission</h2><p>Turn a manually transcribed growth brief into a ranked 30-day plan and supporting reports.</p></div><div><h2>Vision</h2><p>Review constraints, supplied evidence, and draft text before publication.</p></div></div>
-<p class="mk-m-vals">The review covers supplied page fields and competitor excerpts. Runtime matrix, host invocation, timing, name availability, ranking usefulness, filesystem race handling, and marketing outcomes are UNPROVEN.</p>
-</section>
-<aside style="max-width:60rem;margin:2rem auto;padding:1rem 1.25rem;border:1px solid currentColor;border-radius:.75rem" data-play><strong>Plan growth from a supplied brief</strong> · <a href="#demo">Synthetic demo</a>. First-run timing and executed demo parity are UNPROVEN.</aside>
-<footer class="native-footer"><div class="wrap footer-inner"><span><bdi lang="en">GrowthBrief</bdi> · <bdi>0.1.0</bdi></span><a href="#top">Back to top</a></div></footer>
-<script data-mk>window.__MK={"scene": "none", "float": "", "c1": "#175C48", "c2": "#E9F1E5", "ok": "#41584C", "cx": 0.8, "cy": 0.4, "size": 0.6, "alpha": 0.38};
-if(window.innerWidth<700){window.__MK.alpha=Math.min(window.__MK.alpha||.4,.2);}
-/* OmniMesh motion kit. Vanilla JS, no dependencies. Config: window.__MK = {scene,c1,c2,ok,cx,alpha,light} */
-(function () {
-  'use strict';
-  var C = window.__MK || {};
-  C.scene = C.scene || 'shield'; C.c1 = C.c1 || '#f5a524'; C.c2 = C.c2 || '#ffd27a'; C.ok = C.ok || '#2bd576';
-  C.cx = C.cx == null ? 0.74 : C.cx; C.alpha = C.alpha || 0.6;
-  var motionPreference = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)');
-  var RM = !!(motionPreference && motionPreference.matches);
-  var FINE = !!(window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches);
-  var doc = document, root = doc.documentElement;
-  var motionCallbacks = [];
-  function $$(s, r) { return [].slice.call((r || doc).querySelectorAll(s)); }
-  function updateMotionPreference(event) {
-    RM = event.matches;
-    motionCallbacks.forEach(function (callback) { callback(); });
-  }
-  if (motionPreference) {
-    if (motionPreference.addEventListener) motionPreference.addEventListener('change', updateMotionPreference);
-    else motionPreference.addListener(updateMotionPreference);
-  }
-  root.style.setProperty('--mk-c1', C.c1);
-  root.style.setProperty('--mk-glow', C.glow || (C.c1 + '66'));
-
-  function findHero() {
-    var h = doc.querySelector('h1'); if (!h) return null;
-    var best = h, e = h.parentElement, lim = Math.max(innerHeight * 1.5, 900);
-    while (e && e.tagName !== 'BODY' && e.tagName !== 'MAIN' && e.tagName !== 'HTML') {
-      if (e.getBoundingClientRect().height <= lim) best = e; else break;
-      e = e.parentElement;
-    }
-    return best;
-  }
-  var hero = findHero();
-
-  function initProgress() {
-    var bar = doc.createElement('div'); bar.className = 'mk-progress'; bar.setAttribute('aria-hidden', 'true');
-    doc.body.appendChild(bar);
-    var tick = false;
-    function upd() { tick = false; if (RM) return; var m = root.scrollHeight - innerHeight; root.style.setProperty('--mk-p', m > 0 ? Math.min(1, scrollY / m).toFixed(4) : 0); }
-    addEventListener('scroll', function () { if (!RM && !tick) { tick = true; requestAnimationFrame(upd); } }, { passive: true });
-    upd();
-    motionCallbacks.push(function () { if (!RM && !tick) upd(); });
-  }
-
-  function initHeroIntro() {
-    if (!hero) return;
-    var sel = 'h1, h1 ~ p, .eyebrow, [class*=eyebrow], .lead, .cta, .actions, .stats, .metrics';
-    var seen = [], i = 0;
-    $$(sel, hero).forEach(function (el) {
-      if (seen.indexOf(el) > -1 || el.closest('.term,pre,figure')) return;
-      seen.push(el); el.style.setProperty('--mk-d', (0.08 * i++).toFixed(2) + 's'); el.classList.add('mk-hi');
-    });
-    $$('.btn.primary, .btn-primary, .cta a:first-child', hero).forEach(function (b) { b.classList.add('mk-shine'); });
-  }
-
-  function initReveal() {
-    if (!('IntersectionObserver' in window)) return;
-    var sel = 'section h2, section .sub, .card, article, .pipeline li, .chip, .limits li, .limits, .pane, .tabs, .title-block, .ledger, .agents-list li, footer';
-    var els = $$(sel).filter(function (el) { return !(hero && hero.contains(el)); });
-    els = els.filter(function (el) { return !els.some(function (o) { return o !== el && o.contains(el); }); });
-    var tiltSel = '.card, .pane, article, .pipeline li, .ledger';
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (en) {
-        if (!en.isIntersecting) return;
-        var el = en.target; io.unobserve(el); el.classList.add('mk-in');
-        if (el.classList.contains('mk-tilt')) setTimeout(function () { el.classList.add('mk-done'); }, 1100);
-      });
-    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
-    els.forEach(function (el) {
-      var sibs = el.parentElement ? [].slice.call(el.parentElement.children) : [el];
-      el.style.setProperty('--mk-d', (Math.min(sibs.indexOf(el), 6) * 0.07).toFixed(2) + 's');
-      el.classList.add('mk-rv');
-      if (FINE && el.matches(tiltSel)) el.classList.add('mk-tilt');
-      io.observe(el);
-    });
-    if (!FINE) return;
-    $$('.mk-tilt').forEach(function (el) {
-      el.addEventListener('pointermove', function (e) {
-        if (RM) return;
-        var r = el.getBoundingClientRect(), px = (e.clientX - r.left) / r.width - 0.5, py = (e.clientY - r.top) / r.height - 0.5;
-        el.style.setProperty('--ry', (px * 9).toFixed(2) + 'deg'); el.style.setProperty('--rx', (-py * 7).toFixed(2) + 'deg');
-      });
-      el.addEventListener('pointerleave', function () { if (RM) return; el.style.setProperty('--ry', '0deg'); el.style.setProperty('--rx', '0deg'); });
-    });
-    motionCallbacks.push(function () {
-      if (!RM) return;
-      $$('.mk-tilt').forEach(function (el) {
-        el.style.removeProperty('--rx');
-        el.style.removeProperty('--ry');
-      });
-    });
-  }
-
-  function initCounters() {
-    if (!('IntersectionObserver' in window)) return;
-    var leaves = $$('.stats *, .metrics *, .facts *, [class*=stat] *').filter(function (el) {
-      return el.children.length === 0 && /^\d{1,4}$/.test(el.textContent.trim());
-    });
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (en) {
-        if (RM || !en.isIntersecting) return; io.unobserve(en.target);
-        leaves.splice(leaves.indexOf(en.target), 1);
-        var el = en.target, n = parseInt(el.textContent.trim(), 10), t0 = performance.now();
-        el.setAttribute('aria-label', String(n));
-        (function step(now) {
-          var p = RM ? 1 : Math.min(1, (now - t0) / 1100), v = 1 - Math.pow(1 - p, 3);
-          el.textContent = String(Math.round(n * v));
-          if (p < 1) requestAnimationFrame(step);
-        })(t0);
-      });
-    }, { threshold: 0.6 });
-    function applyMotionPreference() {
-      if (RM) io.disconnect();
-      else leaves.forEach(function (el) { io.observe(el); });
-    }
-    applyMotionPreference();
-    motionCallbacks.push(applyMotionPreference);
-  }
-
-  /* ---------- 3D scenes: each returns {n:[[x,y,z]], e:[[i,j]], dn:dotCount, polys?, upd?(t)} ---------- */
-  var B = {};
-  B.shield = function () {
-    var P = [[0, -1.15], [.95, -.78], [.95, .22], [.6, .88], [0, 1.2], [-.6, .88], [-.95, .22], [-.95, -.78]], Z = [-.34, 0, .34], n = [], e = [], L = P.length, i, k;
-    for (k = 0; k < 3; k++) P.forEach(function (p) { var s = 1 - Math.abs(Z[k]) * .35; n.push([p[0] * s, p[1] * s, Z[k]]); });
-    for (k = 0; k < 3; k++) for (i = 0; i < L; i++) { e.push([k * L + i, k * L + (i + 1) % L]); if (k < 2) e.push([k * L + i, (k + 1) * L + i]); }
-    var c = n.length; n.push([0, 0, 0]); for (i = 0; i < L; i++) e.push([c, L + i]);
-    var sh = []; for (i = 0; i <= 8; i++) { var a = Math.PI * i / 8; sh.push(n.length); n.push([Math.cos(a) * .2, -.05 - Math.sin(a) * .26, 0]); }
-    for (i = 0; i < 8; i++) e.push([sh[i], sh[i + 1]]);
-    var bx = [[-.3, -.05], [.3, -.05], [.3, .5], [-.3, .5]].map(function (q) { n.push([q[0], q[1], 0]); return n.length - 1; });
-    for (i = 0; i < 4; i++) e.push([bx[i], bx[(i + 1) % 4]]);
-    return { n: n, e: e, dn: n.length };
-  };
-  B.arch = function () {
-    var n = [], e = [], R = 1, seg = 16, i;
-    [-.45, .45].forEach(function (z) {
-      var s = n.length; for (i = 0; i <= seg; i++) { var a = Math.PI * i / seg; n.push([Math.cos(a) * R, -Math.sin(a) * R, z]); }
-      for (i = 0; i < seg; i++) e.push([s + i, s + i + 1]);
-      var l = n.length; n.push([R, 0, z], [R, 1.25, z], [-R, 0, z], [-R, 1.25, z]);
-      e.push([s, l], [l, l + 1], [s + seg, l + 2], [l + 2, l + 3]);
-    });
-    var half = seg + 5; for (i = 0; i <= seg; i += 2) e.push([i, half + i]);
-    var dn = n.length, g = n.length;
-    for (i = -3; i <= 3; i++) n.push([i * .5, 1.25, -1.3], [i * .5, 1.25, 1.3], [-1.6, 1.25, i * .43], [1.6, 1.25, i * .43]);
-    for (i = 0; i < 7; i++) e.push([g + i * 4, g + i * 4 + 1], [g + i * 4 + 2, g + i * 4 + 3]);
-    return { n: n, e: e, dn: dn };
-  };
-  B.mask = function () {
-    var P = [], n = [], i, base = [];
-    for (i = 0; i < 7; i++) { var y = -1 + i * .33, w = .5 + ((i * 37) % 7) / 7 * .9, z = ((i % 3) - 1) * .35; base.push(w); P.push({ y: y, z: z, w: w, k: 'bar' }); }
-    n.push([1.25, .1, .4]);
-    return { n: n, e: [], dn: 1, polys: P, focus: 0, upd: function (t) { P.forEach(function (p, i) { p.w = base[i] * (.7 + .3 * Math.sin(t * .9 + i * .8)); }); } };
-  };
-  B.lattice = function () {
-    var n = [], e = [], cols = 5, rows = 4, s = .55, r, c, k;
-    for (r = 0; r < rows; r++) for (c = 0; c < cols; c++) {
-      var cx = (c - (cols - 1) / 2) * s * 2, cy = (r - (rows - 1) / 2) * s * 2, b = n.length;
-      for (k = 0; k < 8; k++) { var a = Math.PI / 4 * k; n.push([cx + Math.cos(a) * s * .9, cy + Math.sin(a) * s * .9, 0]); }
-      for (k = 0; k < 8; k++) e.push([b + k, b + (k + 3) % 8]);
-    }
-    return { n: n, e: e, dn: n.length, upd: function (t) { n.forEach(function (v) { v[2] = Math.sin(v[0] * 1.3 + t) * .06 + Math.cos(v[1] * 1.1 - t * .8) * .05; }); } };
-  };
-  B.diff = function () {
-    var P = [], n = [], e = [], i;
-    [-.55, .55].forEach(function (z, pl) {
-      for (i = 0; i < 8; i++) {
-        var w = .4 + ((i * 53 + pl * 17) % 9) / 9 * .7, hot = i === 3;
-        P.push({ y: -1 + i * .28, z: z, x0: -1.1, w: w * 2, h: .12, k: hot ? (pl ? 'add' : 'del') : 'ctx' });
-      }
-    });
-    for (i = 0; i < 8; i++) { n.push([-1.1, -1 + i * .28 + .06, -.55], [-1.1, -1 + i * .28 + .06, .55]); e.push([2 * i, 2 * i + 1]); }
-    return { n: n, e: e, dn: n.length, polys: P };
-  };
-  B.grid = function () {
-    var n = [], e = [], W = 13, H = 8, x, y;
-    for (y = 0; y < H; y++) for (x = 0; x < W; x++) n.push([(x - (W - 1) / 2) * .2, (y - (H - 1) / 2) * .2, 0]);
-    for (y = 0; y < H; y++) for (x = 0; x < W; x++) { var i = y * W + x; if (x < W - 1) e.push([i, i + 1]); if (y < H - 1) e.push([i, i + W]); }
-    return { n: n, e: e, dn: n.length, upd: function (t) { for (var i = 0; i < n.length; i++) { var gx = i % W, gy = (i / W) | 0; n[i][2] = Math.sin(gx * .55 + t * 1.1) * .18 + Math.cos(gy * .7 - t * .9) * .14; } } };
-  };
-  var CFG = {
-    shield: { b: B.shield, ax: -.12, ay: .3, amp: .32, sc: 1 },
-    arch: { b: B.arch, ax: -.42, ay: .6, amp: .45, sc: .78 },
-    mask: { b: B.mask, ax: -.25, ay: .35, amp: .4, sc: .95 },
-    lattice: { b: B.lattice, ax: -.95, ay: .25, amp: .35, sc: .62 },
-    diff: { b: B.diff, ax: -.2, ay: .65, amp: .35, sc: .9 },
-    grid: { b: B.grid, ax: -.85, ay: .35, amp: .4, sc: .85 }
-  };
-
-  function rgb(h) { h = h.replace('#', ''); if (h.length === 3) h = h.replace(/(.)/g, '$1$1'); return [parseInt(h.substr(0, 2), 16), parseInt(h.substr(2, 2), 16), parseInt(h.substr(4, 2), 16)]; }
-  function rgba(c, a) { return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + Math.max(0, Math.min(1, a)).toFixed(3) + ')'; }
-
-  function initScene() {
-    if (C.scene === 'none' || !hero) return; var cfg = CFG[C.scene] || CFG.shield;
-    var canvas = doc.createElement('canvas'); canvas.className = 'mk-scene'; canvas.setAttribute('aria-hidden', 'true');
-    var fallback = doc.createElement('span'); fallback.className = 'mk-scene-fallback'; canvas.appendChild(fallback);
-    hero.classList.add('mk-hero'); hero.insertBefore(canvas, hero.firstChild);
-    if (C.hide) $$(C.hide).forEach(function (el) { el.style.display = 'none'; });
-    var ctx = canvas.getContext('2d'); if (!ctx) return;
-    var sc = cfg.b(), c1 = rgb(C.c1), c2 = rgb(C.c2 || C.c1), ok = rgb(C.ok), red = rgb('#ff5d6c');
-    var W = 0, H = 0, CX = 0, CY = 0, S = 0, dpr = 1, D = 3.4, ax = cfg.ax, ay = cfg.ay, mx = .5, my = .5;
-    var vis = true, frames = 0, slow = 0, last = 0, stopped = false, narrow = false;
-    var frameId;
-    window.__MKstats = { frames: 0, scene: C.scene, slow: 0, rm: RM };
-
-    function size() {
-      dpr = Math.min(window.devicePixelRatio || 1, 2); W = hero.clientWidth; H = hero.clientHeight; narrow = W < 720;
-      canvas.width = Math.max(1, Math.round(W * dpr)); canvas.height = Math.max(1, Math.round(H * dpr));
-      CX = W * (narrow ? .5 : C.cx); CY = H * (narrow ? .5 : (C.cy == null ? .5 : C.cy));
-      S = (narrow ? Math.min(W * .34, H * .26) : Math.min(W * .3, H * .4)) * cfg.sc * (C.size || 1);
-    }
-    function pr(v) {
-      var cy = Math.cos(ay), sy = Math.sin(ay), x1 = v[0] * cy + v[2] * sy, z1 = -v[0] * sy + v[2] * cy;
-      var cx = Math.cos(ax), sx = Math.sin(ax), y2 = v[1] * cx - z1 * sx, z2 = v[1] * sx + z1 * cx, s = D / (D + z2);
-      return [CX + x1 * S * s, CY + y2 * S * s, s];
-    }
-    function depthA(s) { return Math.max(.12, Math.min(1, (s - .6) * 1.6)); }
-    function draw(t) {
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
-      var A = C.alpha * (narrow ? .55 : 1), i, P = sc.n.map(pr);
-      if (sc.polys) {
-        sc.polys.forEach(function (p) {
-          var x0 = p.x0 != null ? p.x0 : -p.w, ww = p.x0 != null ? p.w : p.w * 2, h = p.h || .2;
-          var q = [[x0, p.y, p.z], [x0 + ww, p.y, p.z], [x0 + ww, p.y + h, p.z], [x0, p.y + h, p.z]].map(pr), col = c1, fa = .32;
-          if (p.k === 'add') { col = ok; fa = .85; } else if (p.k === 'del') { col = red; fa = .85; } else if (p.k === 'ctx') { fa = .13; }
-          ctx.beginPath(); ctx.moveTo(q[0][0], q[0][1]); for (var k = 1; k < 4; k++) ctx.lineTo(q[k][0], q[k][1]); ctx.closePath();
-          ctx.fillStyle = rgba(col, fa * A * 1.6); ctx.fill(); ctx.strokeStyle = rgba(col, .55 * A); ctx.lineWidth = 1; ctx.stroke();
-        });
-      }
-      ctx.lineWidth = 1.2;
-      sc.e.forEach(function (ed) {
-        var a = P[ed[0]], b = P[ed[1]]; ctx.strokeStyle = rgba(c1, A * .85 * depthA((a[2] + b[2]) / 2));
-        ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
-      });
-      var pulse = (t * .32) % 1, dn = sc.dn || 0;
-      for (i = 0; i < dn; i++) {
-        var p = P[i], d = Math.abs(i / dn - pulse); d = Math.min(d, 1 - d); var hot = d < .045;
-        ctx.beginPath(); ctx.arc(p[0], p[1], (hot ? 4.2 : 2.3) * p[2], 0, 6.2832);
-        ctx.fillStyle = rgba(hot ? ok : c2, (hot ? .95 : .8) * A * depthA(p[2]) * 1.2); ctx.fill();
-        if (hot) { ctx.beginPath(); ctx.arc(p[0], p[1], 11 * p[2], 0, 6.2832); ctx.strokeStyle = rgba(ok, .4 * A); ctx.stroke(); }
-      }
-      if (sc.focus != null) {
-        var f = P[sc.focus], r = 7 + 3 * Math.sin(t * 3); ctx.beginPath(); ctx.arc(f[0], f[1], r, 0, 6.2832);
-        ctx.strokeStyle = rgba(ok, .9 * A); ctx.lineWidth = 1.6; ctx.stroke(); ctx.fillStyle = rgba(ok, .9 * A); ctx.beginPath(); ctx.arc(f[0], f[1], 3, 0, 6.2832); ctx.fill();
-      }
-    }
-    function frame(now) {
-      if (RM || stopped) return;
-      if (!vis || doc.hidden) { last = 0; frameId = requestAnimationFrame(frame); return; }
-      var t = now / 1000;
-      if (last) { var dt = now - last; if (dt > 34) slow++; else if (slow > 0) slow--; if (slow > 45) { if (dpr > 1) { dpr = 1; size(); slow = 0; } else { stopped = true; return; } } }
-      last = now; frames++; window.__MKstats.frames = frames; window.__MKstats.slow = slow;
-      if (sc.upd) sc.upd(t);
-      ax += (cfg.ax + (my - .5) * -.4 - ax) * .06;
-      ay += (cfg.ay + Math.sin(t * .4) * cfg.amp + (mx - .5) * .8 - ay) * .06;
-      draw(t); frameId = requestAnimationFrame(frame);
-    }
-    function staticScene() {
-      if (sc.upd) sc.upd(2.2);
-      ax = cfg.ax; ay = cfg.ay;
-      draw(2.2);
-    }
-    function resize() { size(); if (RM) staticScene(); else if (stopped) draw(2.2); }
-    if (window.ResizeObserver) new ResizeObserver(resize).observe(hero); else addEventListener('resize', resize);
-    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { vis = es[0].isIntersecting; }, { threshold: 0 }).observe(hero);
-    if (FINE) addEventListener('pointermove', function (e) { if (RM) return; var r = hero.getBoundingClientRect(); mx = Math.max(0, Math.min(1, (e.clientX - r.left) / Math.max(1, r.width))); my = Math.max(0, Math.min(1, (e.clientY - r.top) / Math.max(1, r.height))); }, { passive: true });
-    function applyMotionPreference() {
-      window.__MKstats.rm = RM;
-      cancelAnimationFrame(frameId);
-      if (RM) {
-        last = 0; slow = 0; mx = .5; my = .5;
-        staticScene();
-      } else if (!stopped) {
-        frameId = requestAnimationFrame(frame);
-      }
-    }
-    size();
-    applyMotionPreference();
-    motionCallbacks.push(applyMotionPreference);
-  }
-
-
-  function initFloat() {
-    if (!C.float) return;
-    var el = doc.querySelector(C.float); if (!el) return;
-    var rtl = root.dir === 'rtl' || doc.body.dir === 'rtl', sgn = rtl ? -1 : 1, mx = 0, my = 0, cx = 0, cy = 0, vis = true;
-    var frameId;
-    var originalStyle = { transform: el.style.transform, willChange: el.style.willChange, transformStyle: el.style.transformStyle };
-    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { vis = es[0].isIntersecting; }).observe(el);
-    if (FINE) addEventListener('pointermove', function (e) { if (RM) return; mx = (e.clientX / innerWidth - .5) * 2; my = (e.clientY / innerHeight - .5) * 2; }, { passive: true });
-    function loop() {
-      if (RM) return;
-      if (vis && !doc.hidden) {
-        cx += (mx - cx) * .08; cy += (my - cy) * .08;
-        var ry = sgn * cx * -2.2, rx = cy * 1.6;
-        el.style.transform = (Math.abs(ry) + Math.abs(rx) < .03) ? 'none' : 'perspective(1500px) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg)';
-      }
-      frameId = requestAnimationFrame(loop);
-    }
-    function applyMotionPreference() {
-      cancelAnimationFrame(frameId);
-      if (RM) {
-        mx = 0; my = 0; cx = 0; cy = 0;
-        Object.assign(el.style, originalStyle);
-      } else {
-        el.style.willChange = 'transform'; el.style.transformStyle = 'preserve-3d';
-        loop();
-      }
-    }
-    applyMotionPreference();
-    motionCallbacks.push(applyMotionPreference);
-  }
-
-  function boot() {
-    RM = !!(motionPreference && motionPreference.matches);
-    try { initProgress(); initHeroIntro(); initReveal(); initCounters(); initScene(); initFloat(); } catch (err) { if (window.console) console.warn('motion-kit', err); }
-  }
-  if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', boot); else boot();
-})();
-
-</script>
-<!--mkf--><script type="application/json" id="mkf-config">{"product": "GrowthBrief", "lang": "en", "flavour": "ruler", "repo": "QidarSarhan/growthbrief", "stars": 0, "forks": 0, "showCounts": false, "marquee": ["1 standard-library skill script", "0 third-party runtime dependencies"], "links": {"github": "https://github.com/QidarSarhan/growthbrief", "rss": "https://github.com/QidarSarhan/growthbrief/releases.atom"}, "typewriter": {"enabled": true, "selector": "h1"}, "labels": {"copy": "Copy", "copied": "Copied", "stars": "stars", "forks": "forks", "rss": "Releases feed", "github": "GitHub"}}</script><script defer src="mkf/features.js"></script><!--/mkf--></body>
-</html>
+<section id="faq" class="v5-panel"><h2>FAQ</h2><details><summary>Does it research pages or competitors?</summary><p>It checks supplied title, description and H1 fields and uses supplied competitor excerpts.</p></details><details><summary>Does SOURCED mean the claim is true?</summary><p>It records a matching excerpt and source. Truth and legal suitability remain UNPROVEN.</p></details></section><section id="play"><h2>The Planning Desk</h2><p>Choose the next step and check its evidence in three fictional briefs.</p><a class="button" href="play/index.html">Open the arcade</a></section></main><footer class="wrap"><nav><a href="play/index.html">The Planning Desk</a><a lang="ar" hreflang="ar" href="ar/index.html">العربية</a><a href="license.txt">Apache-2.0 license</a><a href="#top">Back to top</a></nav><p>Verifiable evidence gates for AI-assisted engineering</p><p>OmniMesh · 0.1.0 · Project repository: QidarSarhan/growthbrief</p></footer><script type="application/json" id="walkthrough-data">{"archive":false,"fixtures":[],"yes":"Yes","no":"No","labels":["Approved offer","Customer","Price (optional)","Supplied proof","Channel"],"checks":["Week 1 · review the next step and draft","Week 2 · check wording against supplied evidence","Week 3 · record observed measurements","Week 4 · review the scorecard and next move"],"product":"growthbrief","locale":"en","practice":"Practice sample","bitOn":"Others → Write is set. R004 identifies the disallowed mode bit.","bitOff":"Others → Write is clear. The baseline has no findings.","ledgerYes":"Source: supplied template excerpt, “Includes a weekly agenda.”","ledgerNo":"No matching excerpt was supplied. Review this claim before publication.","planStatus":"Sample plan shown. Claim Ledger status: ","modeSet":"Others can write.","modeClear":"Others cannot write.","saved":"Checklist saved.","deleted":"Saved checklist deleted.","restored":"Saved checklist restored.","unavailable":"Browser storage is unavailable. You can download the text card.","ready":"Card preview ready."}</script><script defer src="v5.js"></script>
+</body></html>
