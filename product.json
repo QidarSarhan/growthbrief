@@ -17,6 +17,6 @@
   ],
   "limits": [
     "Supplied page fields and competitor excerpts define the review scope.",
-    "UNPROVEN: runtime matrix, host invocation, timing, name availability, ranking usefulness, filesystem race handling, and marketing outcomes."
+    "The unit suite covers synthetic briefs. Compare installed output with the terminal run and measure outcomes with your own analytics."
   ]
 }

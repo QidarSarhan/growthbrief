@@ -485,7 +485,7 @@ def build_claim_ledger(brief):
             continue
         claims.append({
             "id": f"brief.{field}",
-            "text": value if value is not None else "Price unknown",
+            "text": value if value is not None else "No price supplied",
             "status": "USER_PROVIDED" if value is not None else "UNPROVEN",
             "proof_id": None,
             "source": None,
@@ -574,10 +574,10 @@ def render_seo_audit(brief):
     lines = ["# SEO page-field check", "", UNTRUSTED_DATA_NOTICE, ""]
     if brief["synthetic"]:
         lines.extend(["**SYNTHETIC**", ""])
-    lines.extend(["Scope: supplied page fields. Search performance is UNPROVEN.", ""])
+    lines.extend(["Scope covers supplied page fields. Measure rankings and traffic in your analytics.", ""])
     pages = sorted(brief.get("pages", []), key=lambda page: page["id"])
     if not pages:
-        lines.extend(["**UNPROVEN** — Missing input: no pages supplied.", ""])
+        lines.extend(["No pages supplied. Add page fields to the brief to run these checks.", ""])
         return "\n".join(lines)
 
     title_groups = {}
@@ -591,9 +591,9 @@ def render_seo_audit(brief):
         for field, label in (("title", "Title"), ("description", "Description"), ("h1", "H1")):
             value = page.get(field)
             if value is None:
-                lines.append(f"- {label}: **UNPROVEN** — Missing field.")
+                lines.append(f"- {label}: Field absent from the brief.")
             elif not value.strip():
-                lines.append(f"- {label}: **UNPROVEN** — Blank field.")
+                lines.append(f"- {label}: Field supplied without text.")
             else:
                 lines.append(f"- Supplied {label}: {markdown_text(value)}")
         title = normalize_claim(page.get("title", "")).casefold()
@@ -613,10 +613,10 @@ def render_competitor_brief(brief):
     lines = ["# Competitor brief", "", UNTRUSTED_DATA_NOTICE, ""]
     if brief["synthetic"]:
         lines.extend(["**SYNTHETIC**", ""])
-    lines.extend(["Scope: supplied excerpts. Statements in excerpts are UNPROVEN.", ""])
+    lines.extend(["Scope covers supplied excerpts. Check each statement against its original source.", ""])
     records = sorted(brief.get("competitors", []), key=lambda record: record["id"])
     if not records:
-        lines.extend(["**UNPROVEN** — Missing input: no competitor records supplied.", ""])
+        lines.extend(["No competitor records supplied. Add excerpts and sources to the brief for comparison.", ""])
         return "\n".join(lines)
 
     excerpts_by_name = {}
@@ -638,9 +638,9 @@ def render_competitor_brief(brief):
         if excerpt.strip():
             lines.append(f"- Supplied excerpt: {markdown_text(excerpt)}")
         else:
-            lines.append("- **UNPROVEN** — Missing input: no excerpt supplied.")
+            lines.append("- No excerpt supplied for this record.")
         if len(excerpts_by_name.get(name, ())) > 1:
-            lines.append("- **UNPROVEN** — Supplied excerpts differ for this name. Review the records.")
+            lines.append("- Supplied excerpts differ for this name. Compare the records with their original sources.")
         lines.append("")
     return "\n".join(lines)
 
@@ -707,10 +707,10 @@ def render_growthbrief(brief):
                          ("main_channel", "Main channel"), ("constraints", "Constraints")):
         value = brief.get(field)
         display = f"USER_PROVIDED — {markdown_text(value)}" if value and value.strip() else (
-            "UNPROVEN — No value supplied."
+            "No value supplied."
         )
         lines.append(f"- {label}: {display}")
-    lines.extend(["", "## Supplied evidence", "", "Evidence claims are UNPROVEN pending review.", ""])
+    lines.extend(["", "## Supplied evidence", "", "Check each excerpt against its original source before publication.", ""])
     for record in sorted(brief["proof"], key=lambda record: record["id"]):
         lines.extend([
             f"- Evidence ID: {markdown_text(record['id'])}",
@@ -742,14 +742,14 @@ def render_plan(brief, actions):
     if constraints.strip():
         lines.append(f"- Supplied constraints: {markdown_text(constraints)}")
     else:
-        lines.append("- Constraints: UNPROVEN — No constraints supplied.")
+        lines.append("- Constraints: None supplied.")
     lines.extend([
         "- Confirm capacity, budget, and channel restrictions before acting. Keep work in review "
         "until it fits the confirmed constraints and a human approves publication.",
         "",
         "## Ranked moves",
         "",
-        "Scores are ordinal planning judgments. Outcomes are UNPROVEN.",
+        "Scores rank proposed work. Record observed outcomes in the scorecard.",
         "",
         "- Impact: 1 for optional work, 2 for evidence review, 3 for main-channel work.",
         "- Effort: 1 for a check or recording task, 2 for drafting or revising, "

@@ -140,7 +140,7 @@ class CliTest(unittest.TestCase):
         ad = (reports / "ad-copy.md").read_text(encoding="utf-8")
         self.assertIn("Includes a blank agenda template.", ad)
         self.assertNotIn(claim["text"], ad)
-        self.assertIn("Missing field", (reports / "seo-audit.md").read_text(encoding="utf-8"))
+        self.assertIn("Field absent from the brief.", (reports / "seo-audit.md").read_text(encoding="utf-8"))
         self.assertIn("Paper Grove", (reports / "competitor-brief.md").read_text(encoding="utf-8"))
 
     def test_demo_refuses_fixture_without_synthetic_flag_set(self):

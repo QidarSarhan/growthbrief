@@ -41,7 +41,7 @@ class BuildError(ValueError):
 def read_source(relative):
     """Read a fixed release input from the trusted checkout."""
     if relative not in RELEASE_FILES:
-        raise BuildError("unknown release input")
+        raise BuildError("file is outside the release input list")
     path = ROOT / relative
     for entry in (*reversed(path.parents), path):
         info = entry.lstat()

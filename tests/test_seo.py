@@ -20,22 +20,22 @@ class SeoAuditTest(unittest.TestCase):
         return growthbrief.build_review_artifacts(self.brief)["seo-audit.md"]
 
     def test_fixture_flags_missing_description(self):
-        self.assertIn("- Description: **UNPROVEN** — Missing field.", self.audit())
+        self.assertIn("- Description: Field absent from the brief.", self.audit())
 
     def test_blank_fields_are_distinct_from_omitted_fields(self):
         self.brief["pages"] = [{"id": "sample", "title": " \t", "h1": "\u2003"}]
         audit = self.audit()
         for field in ("Title", "H1"):
-            self.assertIn(f"- {field}: **UNPROVEN** — Blank field.", audit)
-        self.assertIn("- Description: **UNPROVEN** — Missing field.", audit)
+            self.assertIn(f"- {field}: Field supplied without text.", audit)
+        self.assertIn("- Description: Field absent from the brief.", audit)
 
     def test_empty_page_list_reports_missing_input(self):
         self.brief["pages"] = []
-        self.assertIn("Missing input: no pages supplied.", self.audit())
+        self.assertIn("No pages supplied.", self.audit())
 
     def test_omitted_page_list_reports_missing_input(self):
         del self.brief["pages"]
-        self.assertIn("Missing input: no pages supplied.", self.audit())
+        self.assertIn("No pages supplied.", self.audit())
 
     def test_duplicate_titles_use_unicode_case_and_whitespace_normalization(self):
         self.brief["pages"] = [
@@ -71,7 +71,7 @@ class SeoAuditTest(unittest.TestCase):
     def test_scope_is_limited_to_supplied_page_fields(self):
         self.brief["offer"] = "Offer outside the audit scope"
         audit = self.audit()
-        self.assertIn("Scope: supplied page fields. Search performance is UNPROVEN.", audit)
+        self.assertIn("Scope covers supplied page fields. Measure rankings and traffic in your analytics.", audit)
         self.assertNotIn(self.brief["offer"], audit)
 
     def test_record_order_and_synthetic_label(self):

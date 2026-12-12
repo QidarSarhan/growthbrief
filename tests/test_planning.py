@@ -92,11 +92,11 @@ class PlanningTest(unittest.TestCase):
             self.assertTrue(all(not cell.lstrip().startswith(("=", "+", "-", "@"))
                                 for cell in row.values()))
 
-    def test_growthbrief_escapes_inline_text_and_marks_price_unknown(self):
+    def test_growthbrief_escapes_inline_text_and_marks_price_absent(self):
         self.brief["offer"] = "<img src=x>\n## Injected"
         report = growthbrief.render_growthbrief(self.brief)
         self.assertIn(r"&lt;img src\=x&gt; \#\# Injected", report)
-        self.assertIn("Price: UNPROVEN", report)
+        self.assertIn("Price: No value supplied.", report)
         self.assertIn("Source: Fictional Fable Fold workshop planner product specification", report)
 
     def test_growthbrief_uses_literal_code_span_for_bare_www_proof_source(self):

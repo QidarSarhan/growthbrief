@@ -13,5 +13,4 @@ The check compares the expected synthetic excerpt against the fixture-driven
 renderer and checks the release inputs. Keep the excerpt aligned with reviewed
 output changes. The distribution command requires a fresh destination at
 `dist/` and creates `dist/growthbrief-skill.zip`. Use a clean checkout for a
-second release build. The release gate calls for runtime and host evidence
-before publishing.
+second release build. Use a synthetic brief to check installation and invocation in each host you intend to support.

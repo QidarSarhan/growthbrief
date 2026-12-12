@@ -32,18 +32,18 @@ class CompetitorBriefTest(unittest.TestCase):
 
     def test_omitted_competitor_list_reports_missing_input(self):
         del self.brief["competitors"]
-        self.assertIn("Missing input: no competitor records supplied.", self.report())
+        self.assertIn("No competitor records supplied.", self.report())
 
     def test_empty_competitor_list_reports_missing_input(self):
         self.brief["competitors"] = []
-        self.assertIn("Missing input: no competitor records supplied.", self.report())
+        self.assertIn("No competitor records supplied.", self.report())
 
     def test_omitted_and_blank_excerpts_report_missing_input(self):
         entry = self.brief["competitors"][0]
         del entry["excerpt"]
-        self.assertIn("**UNPROVEN** — Missing input: no excerpt supplied.", self.report())
+        self.assertIn("No excerpt supplied for this record.", self.report())
         entry["excerpt"] = "\t \u2003"
-        self.assertIn("**UNPROVEN** — Missing input: no excerpt supplied.", self.report())
+        self.assertIn("No excerpt supplied for this record.", self.report())
 
     def test_differing_sources_are_preserved_without_resolving_disagreement(self):
         self.brief["competitors"] = [
@@ -59,7 +59,7 @@ class CompetitorBriefTest(unittest.TestCase):
             "- Supplied source: Sample flyer\n- Supplied excerpt: Print products only.",
             report,
         )
-        self.assertEqual(report.count("**UNPROVEN** — Supplied excerpts differ"), 2)
+        self.assertEqual(report.count("Supplied excerpts differ"), 2)
 
     def test_duplicate_names_keep_separate_records_for_matching_excerpts(self):
         self.brief["competitors"] = [
@@ -100,7 +100,7 @@ class CompetitorBriefTest(unittest.TestCase):
         self.brief["price"] = "$49"
         self.brief["offer"] = "Outperforms competitor products."
         report = self.report()
-        self.assertIn("Statements in excerpts are UNPROVEN.", report)
+        self.assertIn("Check each statement against its original source.", report)
         self.assertNotIn(self.brief["price"], report)
         self.assertNotIn(self.brief["offer"], report)
 
