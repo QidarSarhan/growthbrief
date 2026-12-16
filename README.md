@@ -6,6 +6,8 @@ GrowthBrief v0.1.0 is a tool that turns a manually transcribed growth brief into
 ranked 30-day plan, a supplied-page SEO check, a supplied-excerpt competitor
 brief, an ad draft, a Claim Ledger, and a manual scorecard.
 
+[العربية](README.ar.md)
+
 ## Quick Start
 
 CI configures Python 3.11 through 3.13 on Ubuntu and Windows. Run these commands from the checkout:
@@ -17,9 +19,18 @@ python3 -I skills/growthbrief/scripts/growthbrief.py demo -o sample-demo
 ```
 
 On Windows, replace `python3 -I` with `py -3 -I`. Choose new output directory
-names with existing parents. Text output escapes path characters the active
+names with existing parents. Use workspace-relative paths and `/` on Linux.
+Linux rejects backslashes to avoid selecting a different file.
+
+Linux reads require `O_PATH` and access to `/proc/self/fd`. Publishing requires
+libc `renameat2` and filesystem support for `RENAME_NOREPLACE`. The effective
+user must own the workspace and every output parent below it. Group or other
+write permission on any of these directories causes `untrusted_directory`.
+
+Briefs are limited to 256 KiB (`too_large`, exit 2). Text output escapes path characters the active
 encoding cannot represent. Add `--format json` for structured results.
-Exit 0 means report generation completed. The Claim Ledger can still flag missing or mismatched evidence with `UNPROVEN`. Exit 2 indicates a usage, validation, or I/O error.
+Exit 0 means validation or report generation succeeded. The Claim Ledger can still flag missing or mismatched evidence with `UNPROVEN`. Exit 2 indicates a usage, validation, or I/O error.
+If stdout fails, check for already published reports before retrying.
 
 Open `30-day-plan.md` for the first move and weekly checklist, `ad-copy.md` for
 the human-review draft, and `claim-ledger.md` or `claim-ledger.json` for
@@ -50,13 +61,14 @@ Copy the full `skills/growthbrief/` directory from the checkout to the matching 
 
 | Host | Project location |
 | --- | --- |
-| [Claude Code](https://code.claude.com/docs/en/skills) | `.claude/skills/growthbrief/` |
 | [Codex](https://learn.chatgpt.com/docs/build-skills) | `.agents/skills/growthbrief/` |
 | [Gemini CLI](https://geminicli.com/docs/cli/skills/) | `.gemini/skills/growthbrief/` |
 | [GitHub Copilot](https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/add-skills) | `.github/skills/growthbrief/` |
 | [Cursor](https://cursor.com/docs/context/skills) | `.cursor/skills/growthbrief/` |
 | [OpenCode](https://opencode.ai/docs/skills/) | `.opencode/skills/growthbrief/` |
-| [Claude](https://support.claude.com/en/articles/12512198-how-to-create-custom-skills) | In Customize > Skills, upload a ZIP with `growthbrief/` at the archive root and `growthbrief/SKILL.md` inside it. |
+
+For hosts that install skills by upload, use the ZIP with `growthbrief/` at
+the archive root and `growthbrief/SKILL.md` inside it.
 
 Ask the host to use growthbrief explicitly. Check discovery with a synthetic example before supplying your own inputs. CI covers the terminal workflow and package checks.
 

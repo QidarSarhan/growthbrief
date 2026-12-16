@@ -155,7 +155,9 @@ def parse_brief(raw):
 
 
 def path_parts(path, field):
-    parts = re.split(r"[/\\]", path)
+    if os.name != "nt" and "\\" in path:
+        raise BriefError(field, "invalid_path")
+    parts = path.replace("\\", "/").split("/")
     for part in parts:
         if (not part or part in (".", "..") or part.endswith((".", " "))
                 or re.search(r'[\x00-\x1f<>:"|?*]', part)
@@ -306,8 +308,13 @@ def read_brief(path):
                     recheck_brief()
                     raw = stream.read(MAX_BYTES + 1)
                     recheck_brief()
-                    if os.fstat(fd).st_nlink != 1:
+                    finished = os.fstat(fd)
+                    if finished.st_nlink != 1:
                         raise BriefError("brief", "invalid_path")
+                    if (opened.st_size != finished.st_size
+                            or opened.st_mtime_ns != finished.st_mtime_ns
+                            or opened.st_ctime_ns != finished.st_ctime_ns):
+                        raise BriefError("brief", "path_changed")
                     return raw
     except BriefError:
         raise
@@ -424,7 +431,8 @@ def stage_and_publish(parent, parent_fd, destination, recheck, artifacts):
             if isinstance(primary, (OSError, RuntimeError, ValueError)):
                 code = "output_exists" if isinstance(primary, FileExistsError) else "write_failed"
                 raise BriefError("output", code, followup=cleanup) from None
-            primary.add_note("output: cleanup_failed")
+            if hasattr(primary, "add_note"):
+                primary.add_note("output: cleanup_failed")
 
 
 def publish_artifacts(path, artifacts):
@@ -839,11 +847,33 @@ def main(argv=None):
             artifacts = publish_artifacts(args.o, build_artifacts(brief))
     except BriefError as error:
         diagnostics.extend({"field": item.field, "code": item.code} for item in error.errors)
-    status = "error" if diagnostics else "ok"
+    try:
+        write_result(args, diagnostics, artifacts)
+        sys.stdout.flush()
+    except (OSError, ValueError):
+        # Avoid a second failed flush at interpreter shutdown (exit 120).
+        if sys.stdout is sys.__stdout__:
+            try:
+                with open(os.devnull, "wb") as sink:
+                    os.dup2(sink.fileno(), sys.stdout.fileno())
+            except (OSError, ValueError):
+                sys.stdout = None
+        try:
+            message = "stdout: write_failed"
+            if artifacts:
+                message += " (reports already published)"
+            print(message, file=sys.stderr, flush=True)
+        except (OSError, ValueError):
+            pass
+        return 2
+    return 2 if diagnostics else 0
+
+
+def write_result(args, diagnostics, artifacts):
     if args.format == "json":
         print(json.dumps({
             "schema_version": 1,
-            "status": status,
+            "status": "error" if diagnostics else "ok",
             "diagnostics": diagnostics,
             "artifacts": artifacts,
         }))
@@ -857,7 +887,6 @@ def main(argv=None):
         encoding = sys.stdout.encoding or "utf-8"
         for artifact in artifacts:
             print(artifact.encode(encoding, errors="backslashreplace").decode(encoding))
-    return 2 if diagnostics else 0
 
 
 if __name__ == "__main__":

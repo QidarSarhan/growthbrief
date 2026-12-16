@@ -8,6 +8,7 @@ from pathlib import Path
 import re
 import stat
 import sys
+import tempfile
 from types import ModuleType
 import zipfile
 
@@ -18,13 +19,15 @@ SCRIPT = f"{SKILL}/scripts/growthbrief.py"
 FIXTURE = "examples/synthetic-brief.json"
 DEMO = "docs/demo/growthbrief-output.txt"
 ARCHIVE = "growthbrief-skill.zip"
+READMES = ("README.md", "README.ar.md")
 SKILL_FILES = (
     "SKILL.md", "agents/openai.yaml", "references/input-format.md",
     "references/limits.md", "scripts/growthbrief.py",
 )
 RELEASE_FILES = (
     ".github/workflows/ci.yml", ".gitignore", "CHANGELOG.md", "CONTRIBUTING.md",
-    "LICENSE", "README.md", "SECURITY.md", "product.json", DEMO, FIXTURE,
+    "LICENSE", "SECURITY.md", "product.json", DEMO, FIXTURE,
+    *(f"docs/{name}.in" for name in READMES),
     *(f"{SKILL}/{name}" for name in SKILL_FILES),
     *(f"tests/test_{name}.py" for name in (
         "ad_copy", "build", "claims", "cli", "competitor", "input",
@@ -40,7 +43,7 @@ class BuildError(ValueError):
 
 def read_source(relative):
     """Read a fixed release input from the trusted checkout."""
-    if relative not in RELEASE_FILES:
+    if relative not in RELEASE_FILES and relative not in READMES:
         raise BuildError("file is outside the release input list")
     path = ROOT / relative
     for entry in (*reversed(path.parents), path):
@@ -50,14 +53,42 @@ def read_source(relative):
                 or getattr(info, "st_file_attributes", 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT):
             raise BuildError(f"invalid release path: {relative}")
     with path.open("rb") as stream:
-        if os.fstat(stream.fileno()).st_nlink != 1:
+        opened = os.fstat(stream.fileno())
+        if (opened.st_nlink != 1 or not stat.S_ISREG(opened.st_mode)
+                or (os.name != "nt" and not os.path.samestat(info, opened))):
             raise BuildError(f"invalid release path: {relative}")
         raw = stream.read(256 * 1024 + 1)
-        if os.fstat(stream.fileno()).st_nlink != 1:
+        finished = os.fstat(stream.fileno())
+        if (finished.st_nlink != 1 or not os.path.samestat(info, path.lstat())
+                or opened.st_size != finished.st_size
+                or opened.st_mtime_ns != finished.st_mtime_ns
+                or opened.st_ctime_ns != finished.st_ctime_ns):
             raise BuildError(f"invalid release path: {relative}")
     if len(raw) > 256 * 1024:
         raise BuildError(f"release input exceeds size limit: {relative}")
     return raw.decode("utf-8").replace("\r\n", "\n")
+
+
+def sync_readmes(sources, generate):
+    for name in READMES:
+        expected = sources[f"docs/{name}.in"]
+        try:
+            current = read_source(name)
+        except FileNotFoundError:
+            current = None
+        if current == expected:
+            continue
+        if not generate:
+            raise BuildError(f"run tools/build.py to regenerate {name}")
+        stream = tempfile.NamedTemporaryFile(dir=ROOT, delete=False)
+        temporary = Path(stream.name)
+        try:
+            with stream:
+                stream.write(expected.encode("utf-8"))
+            temporary.chmod(0o644)
+            os.replace(temporary, ROOT / name)
+        finally:
+            temporary.unlink(missing_ok=True)
 
 
 def skill_identity(source):
@@ -156,7 +187,7 @@ def write_dist(renderer, sources):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    mode = parser.add_mutually_exclusive_group(required=True)
+    mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--check", action="store_true")
     mode.add_argument("--dist", action="store_true")
     parser.add_argument("--expect-tag")
@@ -193,6 +224,7 @@ def main(argv=None):
 
         try:
             check_demo(sources, growthbrief)
+            sync_readmes(sources, generate=not (args.check or args.dist))
             if args.dist:
                 write_dist(growthbrief, sources)
         except brief_error as error:

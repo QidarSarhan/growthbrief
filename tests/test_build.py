@@ -62,9 +62,9 @@ class BuildTest(unittest.TestCase):
                     self.sources["product.json"] = json.dumps({**original, key: value})
                     stderr = io.StringIO()
                     stdout = io.StringIO()
-                    with (patch.object(build.Path, "cwd", return_value=ROOT),
-                          patch.object(build, "read_source", side_effect=self.sources.__getitem__),
-                          redirect_stderr(stderr), redirect_stdout(stdout)):
+                    with patch.object(build.Path, "cwd", return_value=ROOT), \
+                            patch.object(build, "read_source", side_effect=self.sources.__getitem__), \
+                            redirect_stderr(stderr), redirect_stdout(stdout):
                         self.assertEqual(build.main(["--check"]), 2)
                     self.assertEqual(stdout.getvalue(), "")
                     self.assertEqual(stderr.getvalue(), f"build: {key} must be a string\n")
@@ -86,9 +86,9 @@ class BuildTest(unittest.TestCase):
 
     def assert_check_failure(self, message, argv=None):
         stderr = io.StringIO()
-        with (patch.object(build.Path, "cwd", return_value=ROOT),
-              patch.object(build, "read_source", side_effect=self.sources.__getitem__),
-              redirect_stderr(stderr), redirect_stdout(io.StringIO())):
+        with patch.object(build.Path, "cwd", return_value=ROOT), \
+                patch.object(build, "read_source", side_effect=self.sources.__getitem__), \
+                redirect_stderr(stderr), redirect_stdout(io.StringIO()):
             self.assertEqual(build.main(["--check"] if argv is None else argv), 2)
         allowed = (message,) if isinstance(message, str) else tuple(message)
         self.assertIn(stderr.getvalue(), tuple(f"build: {m}\n" for m in allowed))
@@ -130,6 +130,86 @@ class BuildTest(unittest.TestCase):
         build.check_tag("v0.1.0", "0.1.0")
         with self.assertRaisesRegex(build.BuildError, "tag"):
             build.check_tag("v0.2.0", "0.1.0")
+
+    def test_generate_and_check_both_readmes(self):
+        with tempfile.TemporaryDirectory() as tmp, patch.object(build, "ROOT", Path(tmp).resolve()):
+            build.sync_readmes(self.sources, generate=True)
+            build.sync_readmes(self.sources, generate=False)
+            english = build.read_source("README.md")
+            arabic = build.read_source("README.ar.md")
+            self.assertIn("العربية", english)
+            self.assertIn("موجز", arabic)
+            commands = [line for line in english.splitlines() if line.startswith("python3 -I skills/")]
+            self.assertEqual(len(commands), 3)
+            for token in commands + ["py -3 -I", "3.11", "3.13", "--format json",
+                                     "UNPROVEN", "dist/growthbrief-skill.zip", "v0.1.0",
+                                     "رمز الخروج 0", "رمز الخروج 2"]:
+                self.assertIn(token, arabic)
+            for name in growthbrief.build_artifacts(growthbrief.parse_brief(
+                    self.sources[build.FIXTURE].encode("utf-8"))):
+                self.assertIn(name, arabic)
+            (build.ROOT / "README.ar.md").write_bytes(b"stale")
+            with self.assertRaisesRegex(build.BuildError, "README.ar.md"):
+                build.sync_readmes(self.sources, generate=False)
+
+    def test_readme_replace_failure_preserves_previous_file(self):
+        with tempfile.TemporaryDirectory() as tmp, patch.object(build, "ROOT", Path(tmp).resolve()):
+            old = build.ROOT / "README.md"
+            old.write_bytes(b"previous")
+            with patch.object(os, "replace", side_effect=OSError), self.assertRaises(OSError):
+                build.sync_readmes(self.sources, generate=True)
+            self.assertEqual(old.read_bytes(), b"previous")
+            self.assertEqual(list(build.ROOT.iterdir()), [old])
+
+    def test_readme_generation_refuses_link_outside_checkout(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve() / "checkout"
+            root.mkdir()
+            outside = root.parent / "private"
+            outside.write_bytes(b"unchanged")
+            link = root / "README.md"
+            try:
+                link.symlink_to(outside)
+            except (OSError, NotImplementedError):
+                self.skipTest("Symlinks unavailable")
+            with patch.object(build, "ROOT", root), self.assertRaises(build.BuildError):
+                build.sync_readmes(self.sources, generate=True)
+            self.assertTrue(link.is_symlink())
+            self.assertEqual(outside.read_bytes(), b"unchanged")
+
+    def test_release_source_changed_during_read(self):
+        with tempfile.TemporaryDirectory() as tmp, patch.object(build, "ROOT", Path(tmp).resolve()):
+            source = build.ROOT / "product.json"
+            source.write_bytes(b"{}")
+            original = os.fstat
+            calls = []
+
+            def change(fd):
+                calls.append(fd)
+                if len(calls) == 2:
+                    source.write_bytes(b"changed")
+                return original(fd)
+
+            with patch.object(os, "fstat", side_effect=change):
+                with self.assertRaisesRegex(build.BuildError, "invalid release path"):
+                    build.read_source("product.json")
+
+    def test_security_identifies_workspace_trust_boundary(self):
+        security = " ".join(self.sources["SECURITY.md"].split())
+        self.assertIn("resolved working directory", security)
+        self.assertIn("route used to enter it", security)
+
+    def test_linux_output_parent_requirements(self):
+        english = " ".join(self.sources["docs/README.md.in"].split())
+        self.assertIn("effective user must own the workspace and every output parent", english)
+        self.assertIn("Group or other write permission", english)
+        for name in build.READMES:
+            self.assertIn("untrusted_directory", self.sources[f"docs/{name}.in"])
+
+    def test_linux_runtime_prerequisites(self):
+        for source in ("docs/README.md.in", "docs/README.ar.md.in", "skills/growthbrief/SKILL.md"):
+            for term in ("O_PATH", "/proc/self/fd", "renameat2", "RENAME_NOREPLACE"):
+                self.assertIn(term, self.sources[source])
 
     def test_deterministic_zip(self):
         first = build.make_zip(self.sources)

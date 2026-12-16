@@ -25,6 +25,10 @@ metadata:
    On Windows use `py -3 -I` in place of `python3 -I`. Supply a workspace-relative
    brief path. Resolve diagnostics before running `plan BRIEF -o OUTDIR --format json`
    with the same script and a new workspace-relative output directory.
+   On Linux use forward slashes. Reads need `O_PATH` and `/proc/self/fd`.
+   Publishing needs libc `renameat2` and filesystem support for `RENAME_NOREPLACE`.
+   The effective user must own the workspace and all output parents below it.
+   Disable group and other write access there or use a private workspace.
 4. Report the generated paths and the first move. Show material evidence gaps
    as `UNPROVEN` and give the reason from the Claim Ledger. Ask the user to confirm
    constraints and review the draft and evidence before publication. Use the manual weekly checklist and scorecard

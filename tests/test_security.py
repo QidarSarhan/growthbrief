@@ -42,11 +42,11 @@ class WorkspaceTest(unittest.TestCase):
         except (OSError, NotImplementedError) as error:
             self.skipTest(f"Symlinks unavailable ({type(error).__name__})")
 
-    def test_nested_unicode_brief_with_either_separator(self):
+    def test_nested_unicode_brief_with_supported_separators(self):
         folder = self.workspace / "caf\u00e9"
         folder.mkdir()
         (folder / "sample.json").write_bytes(b"{}")
-        for separator in ("/", "\\"):
+        for separator in {"/", os.sep}:
             with self.subTest(separator=separator):
                 self.assertEqual(growthbrief.read_brief(f"caf\u00e9{separator}sample.json"), b"{}")
 
@@ -89,6 +89,21 @@ class WorkspaceTest(unittest.TestCase):
     def test_brief_read_is_bounded(self):
         Path("brief.json").write_bytes(b"x" * (growthbrief.MAX_BYTES + 100))
         self.assertEqual(len(growthbrief.read_brief("brief.json")), growthbrief.MAX_BYTES + 1)
+
+    def test_in_place_change_during_brief_read(self):
+        path = Path("brief.json")
+        path.write_bytes(b"{}")
+        original = growthbrief.entry_stat
+        checks = []
+
+        def change(parent, parent_fd, name):
+            checks.append(name)
+            if len(checks) == 3:
+                path.write_bytes(b"changed")
+            return original(parent, parent_fd, name)
+
+        with patch.object(growthbrief, "entry_stat", side_effect=change):
+            self.assert_error("brief", "path_changed", growthbrief.read_brief, str(path))
 
     def test_directory_is_not_a_brief(self):
         Path("brief.json").mkdir()
@@ -166,7 +181,7 @@ class WorkspaceTest(unittest.TestCase):
     def test_publish_complete_utf8_set_to_existing_parent(self):
         Path("runs").mkdir()
         artifacts = {"report.md": "Caf\u00e9\n", "scorecard.csv": "week,actual\n1,\n"}
-        paths = growthbrief.publish_artifacts(r"runs\reports", artifacts)
+        paths = growthbrief.publish_artifacts(os.path.join("runs", "reports"), artifacts)
         self.assertEqual(paths, ["runs/reports/report.md", "runs/reports/scorecard.csv"])
         for path, content in zip(paths, artifacts.values()):
             self.assertEqual(Path(path).read_bytes(), content.encode("utf-8"))
@@ -228,9 +243,9 @@ class WorkspaceTest(unittest.TestCase):
         for failure, code, output_format in cases:
             with self.subTest(code=code):
                 stdout = io.StringIO()
-                with (patch.object(growthbrief, "open_artifact", side_effect=failure),
-                      patch.object(os, "rmdir", side_effect=OSError("synthetic cleanup failure")),
-                      redirect_stdout(stdout)):
+                with patch.object(growthbrief, "open_artifact", side_effect=failure), \
+                        patch.object(os, "rmdir", side_effect=OSError("synthetic cleanup failure")), \
+                        redirect_stdout(stdout):
                     result = growthbrief.main(
                         ["plan", "brief.json", "-o", "reports", "--format", output_format]
                     )

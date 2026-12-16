@@ -70,7 +70,7 @@ class CliTest(unittest.TestCase):
 
     def test_plan_publishes_all_artifacts_and_relative_paths(self):
         Path("out").mkdir()
-        code, payload = self.run_json("plan", FIXTURE.as_posix(), "-o", r"out\reports")
+        code, payload = self.run_json("plan", FIXTURE.as_posix(), "-o", "out/reports")
         self.assertEqual((code, payload["status"], payload["diagnostics"]), (0, "ok", []))
         self.assertCountEqual(payload["artifacts"], [f"out/reports/{name}" for name in ARTIFACTS])
         self.assertEqual({p.name for p in Path("out/reports").iterdir()}, ARTIFACTS)
@@ -153,6 +153,43 @@ class CliTest(unittest.TestCase):
     def test_missing_input_reports_io_error_without_writing(self):
         self.assert_failure("brief", "read_failed", "plan", "missing.json", "-o", "reports")
         self.assertFalse(Path("reports").exists())
+
+    @unittest.skipUnless(sys.platform == "linux", "Linux permits literal backslashes")
+    def test_backslash_never_selects_another_brief_or_destination(self):
+        literal = Path(r"examples\synthetic-brief.json")
+        literal.write_bytes(b"{}")
+        self.assert_failure("brief", "invalid_path", "validate", str(literal))
+        self.assert_failure("output", "invalid_path", "demo", "-o", r"examples\reports")
+        self.assertFalse(Path("examples/reports").exists())
+        self.assertFalse(Path(r"examples\reports").exists())
+
+    def test_oversize_brief_fails_before_publication(self):
+        FIXTURE.write_bytes(b" " * (growthbrief.MAX_BYTES + 1))
+        self.assert_failure("$", "too_large", "plan", FIXTURE.as_posix(), "-o", "reports")
+        self.assertFalse(Path("reports").exists())
+
+    def test_result_write_and_flush_failures_after_publication(self):
+        for fmt, method in (("json", "write"), ("text", "flush")):
+            stdout, stderr = io.StringIO(), io.StringIO()
+            with self.subTest(fmt=fmt), redirect_stdout(stdout), redirect_stderr(stderr), \
+                    patch.object(stdout, method, side_effect=BrokenPipeError):
+                result = growthbrief.main(["demo", "-o", fmt, "--format", fmt])
+            self.assertEqual(result, 2)
+            self.assertIn("stdout: write_failed", stderr.getvalue())
+            self.assertIn("already published", stderr.getvalue())
+            self.assertEqual({p.name for p in Path(fmt).iterdir()}, ARTIFACTS)
+
+    @unittest.skipUnless(sys.platform == "linux", "Requires /dev/full")
+    def test_buffered_stdout_error_exits_two_at_shutdown(self):
+        if not Path("/dev/full").exists():
+            self.skipTest("/dev/full unavailable")
+        with open("/dev/full", "wb") as sink:
+            result = subprocess.run(
+                [sys.executable, "-I", growthbrief.__file__, "validate", FIXTURE.as_posix()],
+                stdout=sink, stderr=subprocess.PIPE, timeout=30,
+            )
+        self.assertEqual(result.returncode, 2)
+        self.assertIn(b"stdout: write_failed", result.stderr)
 
     def test_invalid_input_stops_before_publication(self):
         FIXTURE.write_bytes(b"{")
