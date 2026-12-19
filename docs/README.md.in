@@ -1,5 +1,7 @@
 # GrowthBrief
 
+<p align="center"><img src="docs/banner.svg" alt="GrowthBrief banner"></p>
+
 **Status** · v0.1.0, first public release.
 
 GrowthBrief v0.1.0 is a tool that turns a manually transcribed growth brief into a GrowthBrief report, a

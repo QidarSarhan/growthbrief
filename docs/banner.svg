@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-label="GrowthBrief turns a supplied brief into a ranked 30-day plan" font-family="Georgia,Cambria,serif" fill="#292218">
+<defs>
+<linearGradient id="stock" x2=".8" y2="1"><stop stop-color="#fffdf3"/><stop offset="1" stop-color="#f9e3b7"/></linearGradient>
+<linearGradient id="tab" x2="0" y2="1"><stop stop-color="#a8582b"/><stop offset="1" stop-color="#763619"/></linearGradient>
+<style>.tabs path{animation:rise 8s ease-in-out infinite}.tabs path:nth-child(2){animation-delay:.4s}.tabs path:last-child{animation-delay:.8s}@keyframes rise{25%,75%{transform:none}50%{transform:translateY(-13px)}}@media (prefers-reduced-motion: reduce){.tabs path{animation:none}}</style>
+</defs>
+<rect width="1280" height="640" fill="#fff3d8"/>
+<path stroke="#634457" stroke-width="2" d="M83 101h524m-524 426h524"/>
+<path transform="translate(81 143) scale(2.8)" fill="#763619" fill-rule="evenodd" d="M2 11h4V6h5v5h3V3h5v8h3V8h5v3h3v12l-6 6H2Zm5 10v3h15l3-3Z"/>
+<text x="80" y="348" font-size="90" font-weight="bold" letter-spacing="-4">GrowthBrief</text>
+<text x="85" y="420" font-size="33" fill="#763619">A ranked 30-day plan from your brief.</text>
+<g transform="translate(713 163) rotate(4 212 175)">
+<path fill="#634457" opacity=".16" d="M22 28h446v299l-69 69H22z"/>
+<path fill="#763619" d="M-7-9h460v305l-84 84H-7z"/>
+<g class="tabs" fill="url(#tab)"><path d="M29 10v-65h87v65z"/><path d="M156 10v-96h87v96z"/><path d="M283 10v-50h87v50z"/></g>
+<path fill="#634457" d="M4 4h444v292l-74 74H4z"/><path fill="url(#stock)" d="M0 0h444v292l-74 74H0z"/>
+<path stroke="#634457" stroke-width="2" d="M30 104h384M290 29v211M30 244h384M30 310h335"/>
+<text x="30" y="76" font-weight="bold" font-size="33">Ranked moves</text>
+<text x="306" y="75" fill="#634457" font-size="21" font-style="italic">Evidence</text>
+<path stroke="#763619" stroke-width="9" d="M32 140h216M32 176h156M32 212h183"/>
+<path stroke="#634457" stroke-width="4" d="M311 140h84m-84 36h61m-61 36h76"/>
+<text x="32" y="287" font-size="23" fill="#634457">Weekly checklist</text>
+<path fill="#763619" d="M370 366v-74h74z"/>
+</g></svg>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420" role="img" aria-label="GrowthBrief ranks actions from a brief, checks claims against excerpts and produces a 30-day plan with a claim ledger" font-family="Georgia,serif" fill="#292218">
+<style>.tab{animation:rank 7s ease-in-out infinite}@keyframes rank{50%{transform:translateY(-10px)}}@media (prefers-reduced-motion: reduce){.tab{animation:none}}</style>
+<rect width="1200" height="420" fill="#fff3d8"/>
+<text x="61" y="79" font-size="40" font-weight="bold">GrowthBrief</text>
+<path class="tab" fill="#763619" d="M74 175v-35h95v35zm395 0v-56h95v56zm395 0v-27h95v27z"/>
+<path fill="#634457" d="M64 169h1080v167l-39 39H64z"/><path fill="#fffdf3" stroke="#763619" stroke-width="2" d="M60 165h1080v167l-39 39H60z"/>
+<path stroke="#634457" fill="none" stroke-width="2" d="M413 182v171m394-171v171M85 256h286m82 0h312m82 0h252M366 221h66l-13-12m13 12-13 12m341-12h66l-13-12m13 12-13 12"/>
+<g font-size="29" font-weight="bold"><text x="85" y="230">Supply a brief</text><text x="455" y="230">Rank actions</text><text x="850" y="230">30-day plan</text></g>
+<g font-family="Segoe UI,Arial,sans-serif" font-size="22" fill="#634457"><text x="85" y="308">Include source excerpts</text><text x="455" y="308">Check claims against sources</text><text x="850" y="308">Review the claim ledger</text></g></svg>

@@ -1,0 +1,3 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="-3 -3 38 38" role="img" aria-label="GrowthBrief indexed folio">
+<style>.tabs{animation:lift 7s ease-in-out infinite}@keyframes lift{50%{transform:translateY(-2px)}}@media (prefers-reduced-motion: reduce){.tabs{animation:none}}</style>
+<rect x="-3" y="-3" width="38" height="38" fill="#fff3d8"/><g fill="#763619"><path class="tabs" d="M6 14V6h5v8zm8 0V3h5v11zm8 0V8h5v6z"/><path fill-rule="evenodd" d="M2 11h28v12l-6 6H2Zm5 10v3h15l3-3Z"/></g></svg>
