@@ -4,6 +4,14 @@
 
 **Status** · v0.1.0, first public release.
 
+## Quick install
+
+```bash
+npx skills add QidarSarhan/growthbrief
+```
+
+[![skills.sh](https://skills.sh/b/QidarSarhan/growthbrief)](https://skills.sh/QidarSarhan/growthbrief)
+
 GrowthBrief v0.1.0 is a tool that turns a manually transcribed growth brief into a GrowthBrief report, a
 ranked 30-day plan, a supplied-page SEO check, a supplied-excerpt competitor
 brief, an ad draft, a Claim Ledger, and a manual scorecard.
