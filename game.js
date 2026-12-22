@@ -7,7 +7,7 @@
   const practice = byId('practice-round');
   const pause = byId('pause');
   const review = byId('review');
-  const number = new Intl.NumberFormat(data.locale);
+  const number = new Intl.NumberFormat(data.locale === 'ar' ? 'ar-EG' : data.locale);
   const set = (id, text) => { byId(id).textContent = text; };
   let index, score, misses, remaining, deadline, timer;
   let phase = 'idle';
