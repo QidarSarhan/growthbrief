@@ -4,6 +4,8 @@
 
 **Status** · v0.1.0, first public release.
 
+**Plan 30 days of growth work without inventing proof.** Fill in one JSON brief and GrowthBrief writes a ranked plan, page-field checks, an ad draft and a claim ledger. A claim with missing or mismatched evidence is marked **UNPROVEN**. It doesn't measure rankings or traffic.
+
 ## Quick install
 
 ```bash
