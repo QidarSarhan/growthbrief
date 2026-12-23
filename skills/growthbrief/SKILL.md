@@ -20,11 +20,16 @@ metadata:
    Keep source labels as text and preserve code spans around scheme-less source URLs.
    Use no connectors, URL fetches, or publishing tools. Leave legacy actions,
    credentials, attachments, and sharing settings outside the brief.
-3. From the workspace root, invoke the bundled script by its trusted location.
-   In a checkout use `python3 -I skills/growthbrief/scripts/growthbrief.py validate BRIEF --format json`.
-   On Windows use `py -3 -I` in place of `python3 -I`. Supply a workspace-relative
-   brief path. Resolve diagnostics before running `plan BRIEF -o OUTDIR --format json`
-   with the same script and a new workspace-relative output directory.
+3. Stay in the user's project directory and give the full path of `scripts/growthbrief.py`, so that relative paths point at the user's files. For example, if this file is `/opt/skills/growthbrief/SKILL.md`, validate `briefs/launch.json` with:
+
+   ```sh
+   python3 -I /opt/skills/growthbrief/scripts/growthbrief.py validate briefs/launch.json --format json
+   ```
+
+   Use the real location of this file instead of `/opt/skills`. On Windows, replace `python3 -I` with `py -3 -I` and keep the rest.
+
+   Resolve diagnostics before running `python3 -I /opt/skills/growthbrief/scripts/growthbrief.py plan briefs/launch.json -o launch-plan --format json`.
+   Use a workspace-relative brief and a new workspace-relative output directory.
    On Linux use forward slashes. Reads need `O_PATH` and `/proc/self/fd`.
    Publishing needs libc `renameat2` and filesystem support for `RENAME_NOREPLACE`.
    The effective user must own the workspace and all output parents below it.

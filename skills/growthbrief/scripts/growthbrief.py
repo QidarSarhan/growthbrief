@@ -568,7 +568,7 @@ def render_ad_draft(ledger):
 
 
 def build_claim_artifacts(brief):
-    """Build Run 4 reports in memory from a validated brief."""
+    """Build the claim ledger and ad draft in memory from a validated brief."""
     ledger = build_claim_ledger(brief)
     return {
         "claim-ledger.md": render_claim_ledger(ledger),
